@@ -3,6 +3,7 @@ import type {
   DailyRoundResult,
   DailySchedule,
   LeaderboardEntry,
+  LeaderboardTab,
   NepaliSong,
   UserProfile,
   UserStats,
@@ -41,7 +42,7 @@ export interface UserStatsRepository {
 }
 
 export interface LeaderboardRepository {
-  getTopLeaderboard(maxRows?: number): Promise<LeaderboardEntry[]>;
+  getTopLeaderboard(mode?: LeaderboardTab, maxRows?: number): Promise<LeaderboardEntry[]>;
   syncLeaderboardEntry(user: AuthUser, stats: UserStats): Promise<void>;
 }
 

@@ -65,8 +65,8 @@ export function RoundResultCard({
     }
   };
 
-  const isLastDailyRound =
-    mode === 'daily' && dailyRoundNumber >= dailyTotalRounds;
+  const hasSetProgress = dailyTotalRounds > 1;
+  const isLastRoundInSet = hasSetProgress && dailyRoundNumber >= dailyTotalRounds;
 
   return (
     <div className="bg-[#151A16] border border-[#273029] rounded-xl p-4 sm:p-5 space-y-4">
@@ -123,23 +123,30 @@ export function RoundResultCard({
             complete
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={() => void handleCopyUnlimited()}
-            className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#1B211C] hover:bg-[#222923] text-[#EDF2EE] border border-[#273029] flex items-center gap-2 whitespace-nowrap cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#3CE07E]" />
-                <span>Downloaded &amp; Copied!</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="w-3.5 h-3.5 text-[#94A097]" />
-                <span>Share (PNG)</span>
-              </>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => void handleCopyUnlimited()}
+              className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#1B211C] hover:bg-[#222923] text-[#EDF2EE] border border-[#273029] flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#3CE07E]" />
+                  <span>Downloaded &amp; Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5 text-[#94A097]" />
+                  <span>Share (PNG)</span>
+                </>
+              )}
+            </button>
+            {hasSetProgress && (
+              <span className="text-xs text-[#94A097] font-mono tabular-nums">
+                {dailyRoundNumber}/{dailyTotalRounds}
+              </span>
             )}
-          </button>
+          </div>
         )}
 
         {onNextSong && (
@@ -149,9 +156,11 @@ export function RoundResultCard({
             className="ml-auto min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#2AC769] hover:bg-[#36D677] text-[#07110A] flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer"
           >
             <span>
-              {mode === 'daily'
-                ? isLastDailyRound
-                  ? 'View Final Results'
+              {hasSetProgress
+                ? isLastRoundInSet
+                  ? mode === 'daily'
+                    ? 'View Final Results'
+                    : 'View Set Summary'
                   : `Next Song (${dailyRoundNumber + 1}/${dailyTotalRounds})`
                 : 'Next Song'}
             </span>

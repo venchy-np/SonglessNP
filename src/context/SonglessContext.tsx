@@ -105,7 +105,8 @@ interface SonglessContextValue {
   recordUnlimitedRound: (
     won: boolean,
     attemptsUsed: number,
-    newRunScore: number,
+    roundEarned: number,
+    newSetScore: number,
     newRunStreak: number,
   ) => Promise<void>;
 }
@@ -129,6 +130,8 @@ function readLocalStats(): UserStats {
     return {
       ...createEmptyStats('guest'),
       ...parsed,
+      totalUnlimitedPoints: Number(parsed.totalUnlimitedPoints || 0),
+      unlimitedGamesWon: Number(parsed.unlimitedGamesWon || 0),
       guessDistribution:
         Array.isArray(parsed.guessDistribution) &&
         parsed.guessDistribution.length === 5
@@ -805,7 +808,8 @@ export function SonglessProvider({ children }: { children: ReactNode }) {
     async (
       won: boolean,
       attemptsUsed: number,
-      newRunScore: number,
+      roundEarned: number,
+      newSetScore: number,
       newRunStreak: number,
     ) => {
       const nextDist = [
@@ -820,7 +824,10 @@ export function SonglessProvider({ children }: { children: ReactNode }) {
         uid: user?.uid || 'guest',
         gamesPlayed: stats.gamesPlayed + 1,
         gamesWon: stats.gamesWon + (won ? 1 : 0),
-        unlimitedBestScore: Math.max(stats.unlimitedBestScore, newRunScore),
+        unlimitedGamesWon: (stats.unlimitedGamesWon || 0) + (won ? 1 : 0),
+        totalUnlimitedPoints:
+          (stats.totalUnlimitedPoints || 0) + (won ? roundEarned : 0),
+        unlimitedBestScore: Math.max(stats.unlimitedBestScore, newSetScore),
         unlimitedBestStreak: Math.max(stats.unlimitedBestStreak, newRunStreak),
         guessDistribution: nextDist,
       };

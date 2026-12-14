@@ -57,6 +57,7 @@ export interface GuessAttempt {
 export type GameStatus = 'playing' | 'won' | 'lost';
 
 export const DAILY_SONG_COUNT = 5;
+export const UNLIMITED_SET_SONG_COUNT = 5;
 export const MAX_ATTEMPTS = 5;
 
 export const DAILY_DURATIONS_SEC = [0.5, 1, 2, 4, 8] as const;
@@ -132,9 +133,13 @@ export interface UserStats {
   totalDailyPoints: number;
   unlimitedBestScore: number;
   unlimitedBestStreak: number;
+  totalUnlimitedPoints: number;
+  unlimitedGamesWon: number;
   guessDistribution: [number, number, number, number, number];
   updatedAt?: unknown;
 }
+
+export type LeaderboardTab = 'daily' | 'unlimited';
 
 export interface LeaderboardEntry {
   uid: string;
@@ -146,6 +151,10 @@ export interface LeaderboardEntry {
   gamesPlayed: number;
   dailyBestScore: number;
   totalDailyPoints: number;
+  unlimitedBestScore: number;
+  unlimitedBestStreak: number;
+  totalUnlimitedPoints: number;
+  unlimitedGamesWon: number;
   updatedAt?: unknown;
 }
 

@@ -3,20 +3,43 @@ import { useCallback, useEffect, useState } from 'react';
 import { RanksIcon } from '../components/icons/SonglessIcons.tsx';
 import { useSongless } from '../context/SonglessContext.tsx';
 import { backend } from '../services/backend/index.ts';
-import type { LeaderboardEntry } from '../types/songless.ts';
+import type { LeaderboardEntry, LeaderboardTab } from '../types/songless.ts';
+
+const LEADERBOARD_TABS: { id: LeaderboardTab; label: string; subtitle: string }[] = [
+  {
+    id: 'daily',
+    label: 'Today',
+    subtitle: 'Top SonglessNP daily points, best 5-song scores, and streaks.',
+  },
+  {
+    id: 'unlimited',
+    label: 'Unlimited',
+    subtitle: 'Top Unlimited Mode points, best 5-round set scores, and longest song streaks.',
+  },
+];
 
 export function LeaderboardPage() {
   const { user, setProfileOpen } = useSongless();
+  const [activeTab, setActiveTab] = useState<LeaderboardTab>('daily');
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadBoard = useCallback(async () => {
+  const loadBoard = useCallback(async (tab: LeaderboardTab) => {
     setLoading(true);
     setError(null);
     try {
-      const rows = await backend.leaderboard.getTopLeaderboard(50);
-      setEntries(rows);
+      const rows = await backend.leaderboard.getTopLeaderboard(tab, 50);
+      const filtered =
+        tab === 'unlimited'
+          ? rows.filter(
+              (r) =>
+                r.totalUnlimitedPoints > 0 ||
+                r.unlimitedBestScore > 0 ||
+                r.unlimitedGamesWon > 0,
+            )
+          : rows;
+      setEntries(filtered);
     } catch {
       setError('Unable to load leaderboard right now.');
     } finally {
@@ -25,8 +48,11 @@ export function LeaderboardPage() {
   }, []);
 
   useEffect(() => {
-    void loadBoard();
-  }, [loadBoard]);
+    void loadBoard(activeTab);
+  }, [activeTab, loadBoard]);
+
+  const activeConfig =
+    LEADERBOARD_TABS.find((t) => t.id === activeTab) ?? LEADERBOARD_TABS[0];
 
   return (
     <main className="max-w-4xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 pb-24 sm:pb-28 space-y-5 sm:space-y-6">
@@ -36,13 +62,13 @@ export function LeaderboardPage() {
             Leaderboard
           </h1>
           <p className="text-xs sm:text-sm text-[#94A097]">
-            Top SonglessNP daily points, best 5-song scores, and streaks.
+            {activeConfig.subtitle}
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => void loadBoard()}
+          onClick={() => void loadBoard(activeTab)}
           className="min-h-[44px] sm:min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-medium bg-[#151A16] hover:bg-[#1C221D] text-[#EDF2EE] border border-[#273029] flex items-center gap-2 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -50,10 +76,37 @@ export function LeaderboardPage() {
         </button>
       </div>
 
+      {/* Today & Unlimited Segmented Tabs */}
+      <div
+        role="tablist"
+        aria-label="Leaderboard mode tabs"
+        className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 bg-[#141915] border border-[#242D26] rounded-lg"
+      >
+        {LEADERBOARD_TABS.map((tab) => {
+          const isSelected = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setActiveTab(tab.id)}
+              className={`min-h-[38px] sm:min-h-[34px] px-5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                isSelected
+                  ? 'bg-[#2AC769] text-[#07110A] font-semibold'
+                  : 'text-[#94A097] hover:text-[#EDF2EE]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
       {!user && (
         <div className="bg-[#151A16] border border-[#262F28] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs sm:text-sm text-[#C8D3CA]">
-            Sign in with Google to save your daily points and streak to the rankings.
+            Sign in with Google to save your Today and Unlimited scores to the rankings.
           </div>
           <button
             type="button"
@@ -71,7 +124,7 @@ export function LeaderboardPage() {
         </div>
       ) : loading ? (
         <div className="bg-[#151A16] border border-[#262F28] rounded-xl p-8 text-center text-sm text-[#94A097]">
-          Loading rankings...
+          Loading {activeTab === 'daily' ? 'Today' : 'Unlimited'} rankings...
         </div>
       ) : entries.length === 0 ? (
         <div className="bg-[#151A16] border border-[#262F28] rounded-xl p-8 text-center space-y-2">
@@ -80,7 +133,9 @@ export function LeaderboardPage() {
             No ranked players yet
           </div>
           <p className="text-xs text-[#94A097]">
-            Complete Today&apos;s Challenge while signed in to claim the first spot.
+            {activeTab === 'daily'
+              ? "Complete Today's Challenge while signed in to claim the first spot."
+              : 'Play a 5-round set in Unlimited Mode while signed in to claim the first spot.'}
           </p>
         </div>
       ) : (
@@ -92,7 +147,9 @@ export function LeaderboardPage() {
                   <th className="py-3 px-3 sm:px-4 w-10 sm:w-14">#</th>
                   <th className="py-3 px-2 sm:px-4">Player</th>
                   <th className="py-3 px-3 sm:px-4 text-right">Pts</th>
-                  <th className="py-3 px-3 sm:px-4 text-right hidden xs:table-cell sm:table-cell">Best</th>
+                  <th className="py-3 px-3 sm:px-4 text-right hidden xs:table-cell sm:table-cell">
+                    {activeTab === 'daily' ? 'Best' : 'Best Set'}
+                  </th>
                   <th className="py-3 px-3 sm:px-4 text-right">Streak</th>
                   <th className="py-3 px-4 text-right hidden md:table-cell">Won</th>
                 </tr>
@@ -100,6 +157,23 @@ export function LeaderboardPage() {
               <tbody className="divide-y divide-[#202721] text-sm">
                 {entries.map((entry, idx) => {
                   const isMe = user?.uid === entry.uid;
+                  const pts =
+                    activeTab === 'daily'
+                      ? entry.totalDailyPoints
+                      : entry.totalUnlimitedPoints;
+                  const bestLabel =
+                    activeTab === 'daily'
+                      ? `${entry.dailyBestScore}/500`
+                      : `${entry.unlimitedBestScore}`;
+                  const streakVal =
+                    activeTab === 'daily'
+                      ? entry.currentStreak
+                      : entry.unlimitedBestStreak;
+                  const wonVal =
+                    activeTab === 'daily'
+                      ? entry.gamesWon
+                      : entry.unlimitedGamesWon;
+
                   return (
                     <tr
                       key={entry.uid}
@@ -130,16 +204,16 @@ export function LeaderboardPage() {
                         </div>
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-right font-mono tabular-nums font-semibold text-[#EDF2EE]">
-                        {entry.totalDailyPoints}
+                        {pts}
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-right font-mono tabular-nums text-[#C8D3CA] hidden xs:table-cell sm:table-cell">
-                        {entry.dailyBestScore}/500
+                        {bestLabel}
                       </td>
                       <td className="py-3 px-3 sm:px-4 text-right font-mono tabular-nums text-[#3CE07E]">
-                        {entry.currentStreak}
+                        {streakVal}
                       </td>
                       <td className="py-3 px-4 text-right font-mono tabular-nums text-[#94A097] hidden md:table-cell">
-                        {entry.gamesWon}
+                        {wonVal}
                       </td>
                     </tr>
                   );

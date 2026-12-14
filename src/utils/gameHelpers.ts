@@ -228,6 +228,23 @@ export function buildUnlimitedShareText(
   return `SonglessNP Unlimited (${difficultyLabel})\n${songTitle} · ${result}`;
 }
 
+export function buildUnlimitedSetShareText(
+  setNumber: number,
+  difficultyLabel: string,
+  rounds: DailyRoundResult[],
+  totalScore: number,
+  maxScore: number,
+): string {
+  const icons = rounds.map((r) => {
+    if (r.status === 'won') {
+      return r.attempts.length === 1 ? '🟩' : '🟨';
+    }
+    return '🟥';
+  });
+
+  return `SonglessNP Unlimited Set #${setNumber} (${difficultyLabel}) · ${totalScore}/${maxScore}\n${icons.join(' ')}`;
+}
+
 export function getMsUntilKathmanduMidnight(now = new Date()): number {
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000;
   const nptMs = utcMs + 345 * 60_000;
@@ -257,6 +274,8 @@ export function createEmptyStats(uid: string): UserStats {
     totalDailyPoints: 0,
     unlimitedBestScore: 0,
     unlimitedBestStreak: 0,
+    totalUnlimitedPoints: 0,
+    unlimitedGamesWon: 0,
     guessDistribution: [0, 0, 0, 0, 0],
   };
 }

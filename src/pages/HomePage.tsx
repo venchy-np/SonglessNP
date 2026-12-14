@@ -186,7 +186,7 @@ export function HomePage() {
             <div className="min-w-0">
               <div className="text-sm font-semibold text-[#EDF2EE]">Unlimited</div>
               <div className="text-xs text-[#94A097] truncate">
-                Easy, Medium &amp; Hard
+                5-round sets · Easy, Medium &amp; Hard
               </div>
             </div>
           </div>
@@ -218,7 +218,7 @@ export function HomePage() {
             <div className="min-w-0">
               <div className="text-sm font-semibold text-[#EDF2EE]">Leaderboard</div>
               <div className="text-xs text-[#94A097] truncate">
-                Daily points &amp; streaks
+                Today &amp; Unlimited rankings
               </div>
             </div>
           </div>

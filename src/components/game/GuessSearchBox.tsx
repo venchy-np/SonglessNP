@@ -2,6 +2,7 @@ import { Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { NepaliSong } from '../../types/songless.ts';
 import { filterSongsForSearch } from '../../utils/gameHelpers.ts';
+import { emitGameplayActive } from '../layout/TopBar.tsx';
 
 interface GuessSearchBoxProps {
   catalog: NepaliSong[];
@@ -62,6 +63,7 @@ export function GuessSearchBox({
     if (disabled) return;
     const trimmed = query.trim();
     if (!selectedSong && !trimmed) return;
+    emitGameplayActive();
     onSubmitGuess(trimmed, selectedSong);
     setQuery('');
     setSelectedSong(null);
@@ -116,6 +118,7 @@ export function GuessSearchBox({
                 setDropdownOpen(true);
               }}
               onFocus={() => {
+                emitGameplayActive();
                 if (query.trim().length > 0) setDropdownOpen(true);
               }}
               onKeyDown={handleKeyDown}
@@ -141,7 +144,10 @@ export function GuessSearchBox({
               <button
                 type="button"
                 disabled={disabled}
-                onClick={onSkip}
+                onClick={() => {
+                  emitGameplayActive();
+                  onSkip();
+                }}
                 className="min-h-[46px] px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#EDF2EE] hover:bg-white text-[#0A0D0B] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
               >
                 {skipLabel ?? 'Skip'}

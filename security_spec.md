@@ -2,9 +2,9 @@
 
 ## 1. Data Invariants
 1. **Owner-Only PII Isolation (`/users/{uid}`)**: A user profile containing email may only be read, created, or updated by the verified owner (`request.auth.uid == uid && request.auth.token.email_verified == true`).
-2. **Owner-Only Stats (`/userStats/{uid}`)**: Aggregate stats and guess distribution belong strictly to `uid`; `guessDistribution` must have exact length `5` with non-negative integers.
+2. **Owner-Only Stats (`/userStats/{uid}`)**: Aggregate stats and guess distribution belong strictly to `uid`; `guessDistribution` must have exact length `5` with non-negative integers, and Unlimited totals (`totalUnlimitedPoints`, `unlimitedGamesWon`) are bounded non-negative integers.
 3. **Immutable Daily Identity (`/dailyAttempts/{attemptId}`)**: `attemptId` must equal `uid + "_v2_" + dateKey`. Once `completed` becomes `true` (terminal state), no further updates are permitted. `uid`, `dateKey`, and `songIds` are immutable after creation.
-4. **Public Leaderboard Integrity (`/leaderboard/{uid}`)**: Contains zero PII (no email). Only the verified owner `uid` may create or update their own entry, with strict numeric bounds.
+4. **Public Leaderboard Integrity (`/leaderboard/{uid}`)**: Contains zero PII (no email). Only the verified owner `uid` may create or update their own entry, with strict numeric bounds for both Today and Unlimited stats.
 5. **Admin-Only Catalog Mutations (`/songs/{songId}`)**: Public players may only read `active == true` songs. Only verified admin (`request.auth.token.email_verified == true && request.auth.token.email == 'sajandahal794@gmail.com'`) may create, update, delete, or read inactive tracks. `id` and `createdAt` are immutable.
 6. **Admin-Only Daily Schedules (`/dailySchedules/{dateKey}`)**: Public players may `get` a specific `YYYY-MM-DD` schedule; only verified admin may list, create, update, or delete schedules. `songIds` must contain exactly 5 strings.
 7. **Server Timestamp Integrity**: All `createdAt` (on create) and `updatedAt` (on create/update) fields must equal `request.time`.

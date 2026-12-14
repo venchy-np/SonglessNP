@@ -25,6 +25,7 @@ import type {
   DailySchedule,
   GuessAttempt,
   LeaderboardEntry,
+  LeaderboardTab,
   NepaliSong,
   SongGenre,
   UserProfile,
@@ -195,6 +196,8 @@ const firebaseStatsRepo: UserStatsRepository = {
         totalDailyPoints: Number(data.totalDailyPoints || 0),
         unlimitedBestScore: Number(data.unlimitedBestScore || 0),
         unlimitedBestStreak: Number(data.unlimitedBestStreak || 0),
+        totalUnlimitedPoints: Number(data.totalUnlimitedPoints || 0),
+        unlimitedGamesWon: Number(data.unlimitedGamesWon || 0),
         guessDistribution: sanitizeGuessDistribution(
           Array.isArray(data.guessDistribution) ? data.guessDistribution : [],
         ),
@@ -208,10 +211,16 @@ const firebaseStatsRepo: UserStatsRepository = {
     const safeUid = sanitizeUid(stats.uid);
     const path = `userStats/${safeUid}`;
     try {
+      const gamesPlayed = Math.max(0, Math.floor(stats.gamesPlayed));
+      const gamesWon = Math.min(gamesPlayed, Math.max(0, Math.floor(stats.gamesWon)));
+      const unlimitedGamesWon = Math.min(
+        gamesPlayed,
+        Math.max(0, Math.floor(stats.unlimitedGamesWon || 0)),
+      );
       await setDoc(doc(db, 'userStats', safeUid), {
         uid: safeUid,
-        gamesPlayed: Math.max(0, Math.floor(stats.gamesPlayed)),
-        gamesWon: Math.max(0, Math.floor(stats.gamesWon)),
+        gamesPlayed,
+        gamesWon,
         currentStreak: Math.max(0, Math.floor(stats.currentStreak)),
         maxStreak: Math.max(0, Math.floor(stats.maxStreak)),
         lastDailyDate: stats.lastDailyDate.slice(0, 16),
@@ -219,6 +228,8 @@ const firebaseStatsRepo: UserStatsRepository = {
         totalDailyPoints: Math.max(0, Math.floor(stats.totalDailyPoints)),
         unlimitedBestScore: Math.max(0, Math.floor(stats.unlimitedBestScore)),
         unlimitedBestStreak: Math.max(0, Math.floor(stats.unlimitedBestStreak)),
+        totalUnlimitedPoints: Math.max(0, Math.floor(stats.totalUnlimitedPoints || 0)),
+        unlimitedGamesWon,
         guessDistribution: sanitizeGuessDistribution(stats.guessDistribution),
         updatedAt: serverTimestamp(),
       });
@@ -276,12 +287,13 @@ const firebaseStatsRepo: UserStatsRepository = {
 };
 
 const firebaseLeaderboardRepo: LeaderboardRepository = {
-  async getTopLeaderboard(maxRows = 50) {
+  async getTopLeaderboard(mode: LeaderboardTab = 'daily', maxRows = 50) {
     const path = 'leaderboard';
+    const orderField = mode === 'unlimited' ? 'totalUnlimitedPoints' : 'totalDailyPoints';
     try {
       const q = query(
         collection(db, 'leaderboard'),
-        orderBy('totalDailyPoints', 'desc'),
+        orderBy(orderField, 'desc'),
         limit(Math.min(maxRows, 50)),
       );
       const snap = await getDocs(q);
@@ -297,6 +309,10 @@ const firebaseLeaderboardRepo: LeaderboardRepository = {
           gamesPlayed: Number(data.gamesPlayed || 0),
           dailyBestScore: Number(data.dailyBestScore || 0),
           totalDailyPoints: Number(data.totalDailyPoints || 0),
+          unlimitedBestScore: Number(data.unlimitedBestScore || 0),
+          unlimitedBestStreak: Number(data.unlimitedBestStreak || 0),
+          totalUnlimitedPoints: Number(data.totalUnlimitedPoints || 0),
+          unlimitedGamesWon: Number(data.unlimitedGamesWon || 0),
         } satisfies LeaderboardEntry;
       });
     } catch (error) {
@@ -308,16 +324,22 @@ const firebaseLeaderboardRepo: LeaderboardRepository = {
     const safeUid = sanitizeUid(user.uid);
     const path = `leaderboard/${safeUid}`;
     try {
+      const gamesPlayed = Math.max(0, Math.floor(stats.gamesPlayed));
+      const gamesWon = Math.min(gamesPlayed, Math.max(0, Math.floor(stats.gamesWon)));
       await setDoc(doc(db, 'leaderboard', safeUid), {
         uid: safeUid,
         displayName: sanitizeDisplayName(user.displayName),
         photoUrl: sanitizePhotoUrl(user.photoUrl),
         currentStreak: Math.max(0, Math.floor(stats.currentStreak)),
         maxStreak: Math.max(0, Math.floor(stats.maxStreak)),
-        gamesWon: Math.max(0, Math.floor(stats.gamesWon)),
-        gamesPlayed: Math.max(0, Math.floor(stats.gamesPlayed)),
+        gamesWon,
+        gamesPlayed,
         dailyBestScore: Math.max(0, Math.min(500, Math.floor(stats.dailyBestScore))),
         totalDailyPoints: Math.max(0, Math.floor(stats.totalDailyPoints)),
+        unlimitedBestScore: Math.max(0, Math.floor(stats.unlimitedBestScore || 0)),
+        unlimitedBestStreak: Math.max(0, Math.floor(stats.unlimitedBestStreak || 0)),
+        totalUnlimitedPoints: Math.max(0, Math.floor(stats.totalUnlimitedPoints || 0)),
+        unlimitedGamesWon: Math.max(0, Math.floor(stats.unlimitedGamesWon || 0)),
         updatedAt: serverTimestamp(),
       });
     } catch (error) {

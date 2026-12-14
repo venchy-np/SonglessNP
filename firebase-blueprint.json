@@ -76,6 +76,12 @@
         "unlimitedBestStreak": {
           "type": "integer"
         },
+        "totalUnlimitedPoints": {
+          "type": "integer"
+        },
+        "unlimitedGamesWon": {
+          "type": "integer"
+        },
         "guessDistribution": {
           "type": "array"
         },
@@ -95,6 +101,8 @@
         "totalDailyPoints",
         "unlimitedBestScore",
         "unlimitedBestStreak",
+        "totalUnlimitedPoints",
+        "unlimitedGamesWon",
         "guessDistribution",
         "updatedAt"
       ]
@@ -149,7 +157,7 @@
     },
     "LeaderboardEntry": {
       "title": "LeaderboardEntry",
-      "description": "Publicly readable leaderboard projection containing zero PII.",
+      "description": "Publicly readable leaderboard projection for Today and Unlimited tabs containing zero PII.",
       "type": "object",
       "properties": {
         "uid": {
@@ -185,6 +193,18 @@
         "totalDailyPoints": {
           "type": "integer"
         },
+        "unlimitedBestScore": {
+          "type": "integer"
+        },
+        "unlimitedBestStreak": {
+          "type": "integer"
+        },
+        "totalUnlimitedPoints": {
+          "type": "integer"
+        },
+        "unlimitedGamesWon": {
+          "type": "integer"
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time"
@@ -199,6 +219,10 @@
         "gamesPlayed",
         "dailyBestScore",
         "totalDailyPoints",
+        "unlimitedBestScore",
+        "unlimitedBestStreak",
+        "totalUnlimitedPoints",
+        "unlimitedGamesWon",
         "updatedAt"
       ]
     },

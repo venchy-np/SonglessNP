@@ -62,6 +62,8 @@ service cloud.firestore {
           'totalDailyPoints',
           'unlimitedBestScore',
           'unlimitedBestStreak',
+          'totalUnlimitedPoints',
+          'unlimitedGamesWon',
           'guessDistribution',
           'updatedAt'
         ])
@@ -76,6 +78,8 @@ service cloud.firestore {
           'totalDailyPoints',
           'unlimitedBestScore',
           'unlimitedBestStreak',
+          'totalUnlimitedPoints',
+          'unlimitedGamesWon',
           'guessDistribution',
           'updatedAt'
         ])
@@ -91,6 +95,8 @@ service cloud.firestore {
         && data.totalDailyPoints is int && data.totalDailyPoints >= 0 && data.totalDailyPoints <= 10000000
         && data.unlimitedBestScore is int && data.unlimitedBestScore >= 0 && data.unlimitedBestScore <= 1000000
         && data.unlimitedBestStreak is int && data.unlimitedBestStreak >= 0 && data.unlimitedBestStreak <= 100000
+        && data.totalUnlimitedPoints is int && data.totalUnlimitedPoints >= 0 && data.totalUnlimitedPoints <= 100000000
+        && data.unlimitedGamesWon is int && data.unlimitedGamesWon >= 0 && data.unlimitedGamesWon <= data.gamesPlayed
         && data.guessDistribution is list
         && data.guessDistribution.size() == 5
         && data.guessDistribution[0] is int && data.guessDistribution[0] >= 0
@@ -150,6 +156,10 @@ service cloud.firestore {
           'gamesPlayed',
           'dailyBestScore',
           'totalDailyPoints',
+          'unlimitedBestScore',
+          'unlimitedBestStreak',
+          'totalUnlimitedPoints',
+          'unlimitedGamesWon',
           'updatedAt'
         ])
         && data.keys().hasOnly([
@@ -162,6 +172,10 @@ service cloud.firestore {
           'gamesPlayed',
           'dailyBestScore',
           'totalDailyPoints',
+          'unlimitedBestScore',
+          'unlimitedBestStreak',
+          'totalUnlimitedPoints',
+          'unlimitedGamesWon',
           'updatedAt'
         ])
         && isValidId(data.uid)
@@ -174,6 +188,10 @@ service cloud.firestore {
         && data.gamesPlayed is int && data.gamesPlayed >= data.gamesWon && data.gamesPlayed <= 1000000
         && data.dailyBestScore is int && data.dailyBestScore >= 0 && data.dailyBestScore <= 500
         && data.totalDailyPoints is int && data.totalDailyPoints >= 0 && data.totalDailyPoints <= 10000000
+        && data.unlimitedBestScore is int && data.unlimitedBestScore >= 0 && data.unlimitedBestScore <= 1000000
+        && data.unlimitedBestStreak is int && data.unlimitedBestStreak >= 0 && data.unlimitedBestStreak <= 100000
+        && data.totalUnlimitedPoints is int && data.totalUnlimitedPoints >= 0 && data.totalUnlimitedPoints <= 100000000
+        && data.unlimitedGamesWon is int && data.unlimitedGamesWon >= 0 && data.unlimitedGamesWon <= 1000000
         && data.updatedAt is timestamp;
     }
 
@@ -293,6 +311,8 @@ service cloud.firestore {
           'totalDailyPoints',
           'unlimitedBestScore',
           'unlimitedBestStreak',
+          'totalUnlimitedPoints',
+          'unlimitedGamesWon',
           'guessDistribution',
           'updatedAt'
         ]);
@@ -342,6 +362,10 @@ service cloud.firestore {
           'gamesPlayed',
           'dailyBestScore',
           'totalDailyPoints',
+          'unlimitedBestScore',
+          'unlimitedBestStreak',
+          'totalUnlimitedPoints',
+          'unlimitedGamesWon',
           'updatedAt'
         ]);
     }

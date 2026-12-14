@@ -8,6 +8,7 @@ import {
   resolveItunesSongMeta,
 } from '../../utils/itunesClient.ts';
 import { PauseGlyph, PlayGlyph, VolumeIcon } from '../icons/SonglessIcons.tsx';
+import { emitGameplayActive } from '../layout/TopBar.tsx';
 
 interface AudioSnippetPlayerProps {
   songId: string;
@@ -488,6 +489,7 @@ export function AudioSnippetPlayer({
       return;
     }
     if (isLoadingAudio) return;
+    emitGameplayActive();
 
     const ctx = getSharedAudioContext();
     if (ctx && ctx.state === 'suspended') {

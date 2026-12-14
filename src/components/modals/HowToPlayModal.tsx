@@ -68,7 +68,7 @@ export function HowToPlayModal() {
           <li className="flex gap-3">
             <span className="font-mono text-xs text-[#3CE07E] pt-0.5 shrink-0">04.</span>
             <span>
-              Daily songs reset at midnight Nepal Time (Asia/Kathmandu). Play Unlimited (Easy, Medium, Hard) or Party Mode anytime.
+              Daily songs reset at midnight Nepal Time (Asia/Kathmandu). Play Unlimited 5-round sets (Easy, Medium, Hard) or Party Mode anytime.
             </span>
           </li>
         </ol>
