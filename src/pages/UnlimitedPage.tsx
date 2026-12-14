@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { prewarmSongAudio } from '../components/game/AudioSnippetPlayer.tsx';
 import { SonglessBoard } from '../components/game/SonglessBoard.tsx';
 import { UnlimitedSetSummaryCard } from '../components/game/UnlimitedSetSummaryCard.tsx';
@@ -26,6 +26,32 @@ const GENRES: GenreCategory[] = [
 
 const DIFFICULTIES: UnlimitedDifficulty[] = ['easy', 'medium', 'hard'];
 
+interface DifficultySessionState {
+  setGenre: GenreCategory;
+  setNumber: number;
+  setSongs: NepaliSong[];
+  rounds: DailyRoundResult[];
+  roundIndex: number;
+  showSummary: boolean;
+  sessionStreak: number;
+  poolCycledNote: boolean;
+  playedIds: string[];
+}
+
+function createEmptySession(genre: GenreCategory = 'All'): DifficultySessionState {
+  return {
+    setGenre: genre,
+    setNumber: 1,
+    setSongs: [],
+    rounds: [],
+    roundIndex: 0,
+    showSummary: false,
+    sessionStreak: 0,
+    poolCycledNote: false,
+    playedIds: [],
+  };
+}
+
 function shuffleArray<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -35,190 +61,314 @@ function shuffleArray<T>(items: T[]): T[] {
   return arr;
 }
 
+function pickSongSetForDifficulty(
+  pool: NepaliSong[],
+  existingPlayedIds: string[],
+  hardExcludeIds: Set<string>,
+  softExcludeIds: Set<string>,
+): {
+  songs: NepaliSong[];
+  nextPlayedIds: string[];
+  cycled: boolean;
+} {
+  if (pool.length === 0) {
+    return { songs: [], nextPlayedIds: existingPlayedIds, cycled: false };
+  }
+
+  const targetCount = Math.min(UNLIMITED_SET_SONG_COUNT, pool.length);
+  const playedSet = new Set(existingPlayedIds);
+  const chosen: NepaliSong[] = [];
+  const chosenIds = new Set<string>();
+
+  const appendFrom = (candidates: NepaliSong[]) => {
+    for (const s of candidates) {
+      if (chosen.length >= targetCount) break;
+      if (!chosenIds.has(s.id)) {
+        chosen.push(s);
+        chosenIds.add(s.id);
+      }
+    }
+  };
+
+  // 1. Prefer unplayed songs not in previous set of this difficulty and not active in other difficulties
+  appendFrom(
+    shuffleArray(
+      pool.filter(
+        (s) =>
+          !playedSet.has(s.id) &&
+          !hardExcludeIds.has(s.id) &&
+          !softExcludeIds.has(s.id),
+      ),
+    ),
+  );
+
+  // 2. Top up from remaining unplayed songs not in previous set of this difficulty
+  if (chosen.length < targetCount) {
+    appendFrom(
+      shuffleArray(
+        pool.filter((s) => !playedSet.has(s.id) && !hardExcludeIds.has(s.id)),
+      ),
+    );
+  }
+
+  if (chosen.length >= targetCount) {
+    for (const s of chosen) playedSet.add(s.id);
+    return {
+      songs: chosen,
+      nextPlayedIds: Array.from(playedSet),
+      cycled: false,
+    };
+  }
+
+  // 3. Reshuffle played history for this pool and refill remaining slots
+  for (const s of pool) {
+    playedSet.delete(s.id);
+  }
+  for (const s of chosen) {
+    playedSet.add(s.id);
+  }
+
+  appendFrom(
+    shuffleArray(
+      pool.filter(
+        (s) =>
+          !chosenIds.has(s.id) &&
+          !hardExcludeIds.has(s.id) &&
+          !softExcludeIds.has(s.id),
+      ),
+    ),
+  );
+
+  if (chosen.length < targetCount) {
+    appendFrom(
+      shuffleArray(
+        pool.filter((s) => !chosenIds.has(s.id) && !hardExcludeIds.has(s.id)),
+      ),
+    );
+  }
+
+  if (chosen.length < targetCount) {
+    appendFrom(shuffleArray(pool.filter((s) => !chosenIds.has(s.id))));
+  }
+
+  for (const s of chosen) {
+    playedSet.add(s.id);
+  }
+
+  return {
+    songs: chosen,
+    nextPlayedIds: Array.from(playedSet),
+    cycled: pool.length > targetCount,
+  };
+}
+
+function buildRoundsForSongs(songs: NepaliSong[]): DailyRoundResult[] {
+  return songs.map((s) => ({
+    songId: s.id,
+    attempts: [],
+    status: 'playing',
+    score: 0,
+  }));
+}
+
 export function UnlimitedPage() {
   const { catalog, stats, setHowToPlayOpen, recordUnlimitedRound } = useSongless();
-  const playedIdsRef = useRef<Set<string>>(new Set());
 
   const [genre, setGenre] = useState<GenreCategory>('All');
   const [difficulty, setDifficulty] = useState<UnlimitedDifficulty>('medium');
-  const [setNumber, setSetNumber] = useState(1);
-  const [setSongs, setSetSongs] = useState<NepaliSong[]>([]);
-  const [rounds, setRounds] = useState<DailyRoundResult[]>([]);
-  const [roundIndex, setRoundIndex] = useState(0);
-  const [showSummary, setShowSummary] = useState(false);
+  const [sessions, setSessions] = useState<
+    Record<UnlimitedDifficulty, DifficultySessionState>
+  >(() => ({
+    easy: createEmptySession('All'),
+    medium: createEmptySession('All'),
+    hard: createEmptySession('All'),
+  }));
 
-  const [sessionStreak, setSessionStreak] = useState(0);
-  const [poolCycledNote, setPoolCycledNote] = useState(false);
-
+  const activeSession = sessions[difficulty];
   const diffConfig = DIFFICULTY_CONFIGS[difficulty];
-  const setSize = Math.max(1, setSongs.length || UNLIMITED_SET_SONG_COUNT);
+  const setSize = Math.max(
+    1,
+    activeSession.setSongs.length || UNLIMITED_SET_SONG_COUNT,
+  );
   const maxSetScore = (diffConfig.pointsByStep[0] ?? 150) * setSize;
 
-  const genrePool = useMemo(() => {
-    return genre === 'All'
-      ? catalog
-      : catalog.filter((s) => s.genre === genre);
-  }, [catalog, genre]);
+  const getPoolForGenre = useCallback(
+    (g: GenreCategory) =>
+      g === 'All' ? catalog : catalog.filter((s) => s.genre === g),
+    [catalog],
+  );
 
-  const pickSongSet = useCallback(
-    (pool: NepaliSong[], excludeIds: Set<string>): NepaliSong[] => {
-      if (pool.length === 0) return [];
-      const targetCount = Math.min(UNLIMITED_SET_SONG_COUNT, pool.length);
+  const genrePool = useMemo(() => getPoolForGenre(genre), [getPoolForGenre, genre]);
 
-      let unplayed = shuffleArray(
-        pool.filter((s) => !playedIdsRef.current.has(s.id) && !excludeIds.has(s.id)),
+  // Bootstrap distinct 5-song sets independently for Easy, Medium, and Hard once catalog loads
+  useEffect(() => {
+    if (catalog.length === 0) return;
+
+    setSessions((prev) => {
+      const needsInit = DIFFICULTIES.some(
+        (d) => prev[d].setSongs.length === 0,
       );
+      if (!needsInit) return prev;
 
-      if (unplayed.length >= targetCount) {
-        const chosen = unplayed.slice(0, targetCount);
-        for (const s of chosen) playedIdsRef.current.add(s.id);
-        setPoolCycledNote(false);
-        return chosen;
-      }
+      const next = { ...prev };
+      const claimedIds = new Set<string>();
 
-      const chosen = [...unplayed];
-      for (const s of chosen) playedIdsRef.current.add(s.id);
-
-      // Reset played history for this category pool and top up remaining slots
-      for (const s of pool) {
-        playedIdsRef.current.delete(s.id);
-      }
-      for (const s of chosen) {
-        playedIdsRef.current.add(s.id);
-      }
-      if (pool.length > targetCount) {
-        setPoolCycledNote(true);
-      } else {
-        setPoolCycledNote(false);
-      }
-
-      const chosenIds = new Set(chosen.map((s) => s.id));
-      const refill = shuffleArray(
-        pool.filter((s) => !chosenIds.has(s.id) && !excludeIds.has(s.id)),
-      );
-      for (const s of refill) {
-        if (chosen.length >= targetCount) break;
-        chosen.push(s);
-        chosenIds.add(s.id);
-        playedIdsRef.current.add(s.id);
-      }
-
-      // Edge fallback if pool is ultra-tiny and excludeIds prevented filling
-      if (chosen.length < targetCount) {
-        for (const s of shuffleArray(pool)) {
-          if (chosen.length >= targetCount) break;
-          if (!chosenIds.has(s.id)) {
-            chosen.push(s);
-            chosenIds.add(s.id);
-            playedIdsRef.current.add(s.id);
-          }
+      for (const d of DIFFICULTIES) {
+        if (next[d].setSongs.length > 0) {
+          for (const s of next[d].setSongs) claimedIds.add(s.id);
         }
       }
 
-      return chosen;
-    },
-    [],
-  );
+      for (const d of DIFFICULTIES) {
+        if (next[d].setSongs.length > 0) continue;
+        const pool = getPoolForGenre(next[d].setGenre);
+        if (pool.length === 0) continue;
 
-  const startNextSet = useCallback(
-    (pool: NepaliSong[], incrementSetCount: boolean) => {
-      const prevIds = new Set(setSongs.map((s) => s.id));
-      const nextSongs = pickSongSet(pool, prevIds);
-      setSetSongs(nextSongs);
-      setRounds(
-        nextSongs.map((s) => ({
-          songId: s.id,
-          attempts: [],
-          status: 'playing',
-          score: 0,
-        })),
-      );
-      setRoundIndex(0);
-      setShowSummary(false);
-      if (incrementSetCount) {
-        setSetNumber((n) => n + 1);
+        const picked = pickSongSetForDifficulty(
+          pool,
+          next[d].playedIds,
+          new Set<string>(),
+          claimedIds,
+        );
+        for (const s of picked.songs) claimedIds.add(s.id);
+
+        next[d] = {
+          ...next[d],
+          setSongs: picked.songs,
+          rounds: buildRoundsForSongs(picked.songs),
+          roundIndex: 0,
+          showSummary: false,
+          poolCycledNote: picked.cycled,
+          playedIds: picked.nextPlayedIds,
+        };
       }
-    },
-    [pickSongSet, setSongs],
-  );
 
-  // Initialize first 5-song set once catalog is ready
-  useEffect(() => {
-    if (setSongs.length === 0 && genrePool.length > 0) {
-      startNextSet(genrePool, false);
-    }
-  }, [genrePool, setSongs.length, startNextSet]);
+      return next;
+    });
+  }, [catalog.length, getPoolForGenre]);
 
-  // Prewarm active & next song in the 5-round set for instant playback
+  // Prewarm active & next song in the active difficulty's set
   useEffect(() => {
-    if (setSongs.length === 0) return;
-    const maxSnippet = diffConfig.durationsSec[diffConfig.durationsSec.length - 1] ?? 15;
-    const active = setSongs[roundIndex];
-    const next = setSongs[roundIndex + 1];
+    if (activeSession.setSongs.length === 0) return;
+    const maxSnippet =
+      diffConfig.durationsSec[diffConfig.durationsSec.length - 1] ?? 15;
+    const active = activeSession.setSongs[activeSession.roundIndex];
+    const next = activeSession.setSongs[activeSession.roundIndex + 1];
     if (active) prewarmSongAudio(active, maxSnippet);
     if (next) prewarmSongAudio(next, maxSnippet);
-  }, [setSongs, roundIndex, diffConfig]);
+  }, [activeSession.setSongs, activeSession.roundIndex, diffConfig]);
+
+  const startNextSetForDifficulty = useCallback(
+    (
+      targetDiff: UnlimitedDifficulty,
+      targetGenre: GenreCategory,
+      incrementSetCount: boolean,
+    ) => {
+      const pool = getPoolForGenre(targetGenre);
+      setSessions((prev) => {
+        const current = prev[targetDiff];
+        const prevIds = new Set(current.setSongs.map((s) => s.id));
+        const otherActiveIds = new Set<string>();
+        for (const d of DIFFICULTIES) {
+          if (d === targetDiff) continue;
+          for (const s of prev[d].setSongs) otherActiveIds.add(s.id);
+        }
+
+        const picked = pickSongSetForDifficulty(
+          pool,
+          current.playedIds,
+          prevIds,
+          otherActiveIds,
+        );
+
+        return {
+          ...prev,
+          [targetDiff]: {
+            ...current,
+            setGenre: targetGenre,
+            setNumber: incrementSetCount ? current.setNumber + 1 : current.setNumber,
+            setSongs: picked.songs,
+            rounds: buildRoundsForSongs(picked.songs),
+            roundIndex: 0,
+            showSummary: false,
+            poolCycledNote: picked.cycled,
+            playedIds: picked.nextPlayedIds,
+          },
+        };
+      });
+    },
+    [getPoolForGenre],
+  );
 
   const handleGenreChange = (nextGenre: GenreCategory) => {
     if (nextGenre === genre) return;
     setGenre(nextGenre);
-    const nextPool =
-      nextGenre === 'All'
-        ? catalog
-        : catalog.filter((s) => s.genre === nextGenre);
-    const prevIds = new Set(setSongs.map((s) => s.id));
-    const nextSongs = pickSongSet(nextPool, prevIds);
-    setSetSongs(nextSongs);
-    setRounds(
-      nextSongs.map((s) => ({
-        songId: s.id,
-        attempts: [],
-        status: 'playing',
-        score: 0,
-      })),
-    );
-    setRoundIndex(0);
-    setShowSummary(false);
+    startNextSetForDifficulty(difficulty, nextGenre, false);
   };
 
   const handleDifficultyChange = (nextDiff: UnlimitedDifficulty) => {
     if (nextDiff === difficulty) return;
     setDifficulty(nextDiff);
-    const untouchedSet = rounds.every(
-      (r) => r.status === 'playing' && r.attempts.length === 0,
-    );
-    if (untouchedSet) {
-      return;
+
+    // If the target difficulty hasn't been initialized yet or is on a different genre filter,
+    // roll a fresh distinct set matching the active genre filter for that difficulty.
+    const targetSession = sessions[nextDiff];
+    if (targetSession.setSongs.length === 0 || targetSession.setGenre !== genre) {
+      startNextSetForDifficulty(nextDiff, genre, false);
     }
-    startNextSet(genrePool, true);
   };
 
-  const activeSong = setSongs[roundIndex] ?? null;
-  const activeRound = rounds[roundIndex] ?? null;
+  const activeSong = activeSession.setSongs[activeSession.roundIndex] ?? null;
+  const activeRound = activeSession.rounds[activeSession.roundIndex] ?? null;
   const setTotalScore = useMemo(
-    () => rounds.reduce((sum, r) => sum + r.score, 0),
-    [rounds],
+    () => activeSession.rounds.reduce((sum, r) => sum + r.score, 0),
+    [activeSession.rounds],
   );
   const setCompleted =
-    rounds.length > 0 && rounds.every((r) => r.status !== 'playing');
+    activeSession.rounds.length > 0 &&
+    activeSession.rounds.every((r) => r.status !== 'playing');
 
   const commitRoundUpdate = (
     nextAttempts: GuessAttempt[],
     nextStatus: GameStatus,
     earned: number,
   ) => {
-    const nextRounds = rounds.map((r, i) =>
-      i === roundIndex
+    const targetDiff = difficulty;
+    const targetRoundIndex = activeSession.roundIndex;
+
+    const updatedRounds = activeSession.rounds.map((r, i) =>
+      i === targetRoundIndex
         ? { ...r, attempts: nextAttempts, status: nextStatus, score: earned }
         : r,
     );
-    setRounds(nextRounds);
+
+    const won = nextStatus === 'won';
+    const nextStreak =
+      nextStatus !== 'playing'
+        ? won
+          ? activeSession.sessionStreak + 1
+          : 0
+        : activeSession.sessionStreak;
+    const nextSetScore = updatedRounds.reduce((sum, r) => sum + r.score, 0);
+
+    setSessions((prev) => {
+      const current = prev[targetDiff];
+      const nextRounds = current.rounds.map((r, i) =>
+        i === targetRoundIndex
+          ? { ...r, attempts: nextAttempts, status: nextStatus, score: earned }
+          : r,
+      );
+      return {
+        ...prev,
+        [targetDiff]: {
+          ...current,
+          rounds: nextRounds,
+          sessionStreak: nextStreak,
+        },
+      };
+    });
 
     if (nextStatus !== 'playing') {
-      const won = nextStatus === 'won';
-      const nextStreak = won ? sessionStreak + 1 : 0;
-      const nextSetScore = nextRounds.reduce((sum, r) => sum + r.score, 0);
-      setSessionStreak(nextStreak);
       void recordUnlimitedRound(
         won,
         nextAttempts.length,
@@ -288,18 +438,48 @@ export function UnlimitedPage() {
   };
 
   const advanceRound = () => {
-    if (roundIndex < setSongs.length - 1) {
-      setRoundIndex(roundIndex + 1);
-      setShowSummary(false);
-    } else {
-      setShowSummary(true);
-    }
+    setSessions((prev) => {
+      const current = prev[difficulty];
+      if (current.roundIndex < current.setSongs.length - 1) {
+        return {
+          ...prev,
+          [difficulty]: {
+            ...current,
+            roundIndex: current.roundIndex + 1,
+            showSummary: false,
+          },
+        };
+      }
+      return {
+        ...prev,
+        [difficulty]: {
+          ...current,
+          showSummary: true,
+        },
+      };
+    });
   };
 
   const selectRound = (idx: number) => {
-    if (idx < 0 || idx >= setSongs.length) return;
-    setShowSummary(false);
-    setRoundIndex(idx);
+    if (idx < 0 || idx >= activeSession.setSongs.length) return;
+    setSessions((prev) => ({
+      ...prev,
+      [difficulty]: {
+        ...prev[difficulty],
+        showSummary: false,
+        roundIndex: idx,
+      },
+    }));
+  };
+
+  const openSummary = () => {
+    setSessions((prev) => ({
+      ...prev,
+      [difficulty]: {
+        ...prev[difficulty],
+        showSummary: true,
+      },
+    }));
   };
 
   return (
@@ -319,13 +499,15 @@ export function UnlimitedPage() {
             <span aria-hidden="true">·</span>
             <span>{setSize} Nepali Songs</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">Set #{setNumber}</span>
+            <span className="font-mono tabular-nums">Set #{activeSession.setNumber}</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums text-[#3CE07E]">
               {setTotalScore}/{maxSetScore} pts
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">Streak {sessionStreak}</span>
+            <span className="font-mono tabular-nums">
+              Streak {activeSession.sessionStreak}
+            </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
               Best {Math.max(stats.unlimitedBestScore, setTotalScore)}
@@ -402,11 +584,12 @@ export function UnlimitedPage() {
       </div>
 
       {/* 5-Song Set Progress Bar (mirrors Today's Challenge) */}
-      {setSongs.length > 0 && (
+      {activeSession.setSongs.length > 0 && (
         <div className="flex items-center justify-between gap-2">
           <div className="grid grid-cols-5 gap-1.5 flex-1">
-            {rounds.map((round, idx) => {
-              const isCurrent = !showSummary && idx === roundIndex;
+            {activeSession.rounds.map((round, idx) => {
+              const isCurrent =
+                !activeSession.showSummary && idx === activeSession.roundIndex;
               let style = 'bg-[#141915] border-[#242D26] text-[#727F75]';
               if (round.status === 'won') {
                 style = 'bg-[#2AC769]/15 border-[#2AC769]/50 text-[#3CE07E]';
@@ -417,11 +600,12 @@ export function UnlimitedPage() {
                 style += ' ring-1 ring-[#2AC769] text-[#EDF2EE]';
               }
 
-              const canSwitch = round.status !== 'playing' || idx === roundIndex;
+              const canSwitch =
+                round.status !== 'playing' || idx === activeSession.roundIndex;
 
               return (
                 <button
-                  key={`${setNumber}-${round.songId}-${idx}`}
+                  key={`${difficulty}-${activeSession.setNumber}-${round.songId}-${idx}`}
                   type="button"
                   disabled={!canSwitch}
                   onClick={() => selectRound(idx)}
@@ -440,10 +624,10 @@ export function UnlimitedPage() {
             })}
           </div>
 
-          {setCompleted && !showSummary && (
+          {setCompleted && !activeSession.showSummary && (
             <button
               type="button"
-              onClick={() => setShowSummary(true)}
+              onClick={openSummary}
               className="min-h-[42px] sm:min-h-[38px] px-3.5 rounded-lg bg-[#2AC769] hover:bg-[#36D677] text-[#07110A] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               Summary
@@ -452,24 +636,24 @@ export function UnlimitedPage() {
         </div>
       )}
 
-      {poolCycledNote && (
+      {activeSession.poolCycledNote && (
         <div className="text-xs text-[#94A097] bg-[#151A16] border border-[#262F28] rounded-xl px-3.5 py-2">
           You played every track in this category. Catalog reshuffled for fresh sets.
         </div>
       )}
 
-      {showSummary && setSongs.length > 0 ? (
+      {activeSession.showSummary && activeSession.setSongs.length > 0 ? (
         <UnlimitedSetSummaryCard
-          setNumber={setNumber}
+          setNumber={activeSession.setNumber}
           difficultyLabel={diffConfig.label}
           genre={genre}
           maxScore={maxSetScore}
-          songs={setSongs}
-          rounds={rounds}
+          songs={activeSession.setSongs}
+          rounds={activeSession.rounds}
           totalScore={setTotalScore}
-          streak={sessionStreak}
+          streak={activeSession.sessionStreak}
           onReviewRound={selectRound}
-          onNextSet={() => startNextSet(genrePool, true)}
+          onNextSet={() => startNextSetForDifficulty(difficulty, genre, true)}
         />
       ) : activeSong && activeRound ? (
         <SonglessBoard
@@ -481,8 +665,8 @@ export function UnlimitedPage() {
           mode="unlimited"
           durations={diffConfig.durationsSec}
           pointsByStep={diffConfig.pointsByStep}
-          dailyRoundNumber={roundIndex + 1}
-          dailyTotalRounds={setSongs.length}
+          dailyRoundNumber={activeSession.roundIndex + 1}
+          dailyTotalRounds={activeSession.setSongs.length}
           difficultyLabel={diffConfig.label}
           onSubmitGuess={handleSubmitGuess}
           onSkip={handleSkip}
