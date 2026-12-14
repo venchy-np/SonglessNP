@@ -6,6 +6,10 @@ import { fileURLToPath } from 'url';
 import { WebSocketServer, WebSocket } from 'ws';
 import { NEPALI_CATALOG_SEED } from './src/data/nepaliCatalogSeed.ts';
 import {
+  getDailySongSet as selectMixedDailySongs,
+  getKathmanduDateKey,
+} from './src/utils/gameHelpers.ts';
+import {
   DAILY_SONG_COUNT,
   type GenreCategory,
   type ItunesTrackCandidate,
@@ -535,39 +539,8 @@ async function prewarmCatalog(): Promise<void> {
   }
 }
 
-function getKathmanduDateKey(now = new Date()): string {
-  // Asia/Kathmandu is UTC+5:45 (345 minutes)
-  const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000;
-  const npt = new Date(utcMs + 345 * 60_000);
-  const year = npt.getFullYear();
-  const month = String(npt.getMonth() + 1).padStart(2, '0');
-  const day = String(npt.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-function hashSeed(seed: string): number {
-  let hash = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return hash >>> 0;
-}
-
 function getDailySongSet(dateKey: string): NepaliSong[] {
-  const pool = [...NEPALI_CATALOG_SEED];
-  let state = hashSeed(`songlessnp-daily-v2-${dateKey}`);
-  const nextRand = () => {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(nextRand() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-
-  return pool.slice(0, DAILY_SONG_COUNT);
+  return selectMixedDailySongs(dateKey, NEPALI_CATALOG_SEED);
 }
 
 // ---------- Party Mode Room Engine (Max 10 Players) ----------

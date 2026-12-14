@@ -3036,5 +3036,871 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "searchQuery": "Jau Ki Basu Sabin Rai",
     "itunesTrackId": "1878862968",
     "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/b2/a9/deb2a943-6947-cd74-cfd2-71ff09a72960/5063454333334.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-208",
+    "title": "Yeti Dherai Maya",
+    "artist": "Narayan Gopal",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 1999,
+    "aliases": [
+      "yati dherai maya",
+      "yati dherai maya die"
+    ],
+    "searchQuery": "Yeti Dherai Maya Narayan Gopal",
+    "itunesTrackId": "1679816996",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/61/04/bb/6104bbfa-3a91-bf0e-9725-2edaefc520ed/38222.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-209",
+    "title": "Ritu Haru Ma Timi",
+    "artist": "Arun Thapa",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2008,
+    "aliases": [
+      "rituharuma timi",
+      "ritu haru ma"
+    ],
+    "searchQuery": "Ritu Haru Ma Timi Arun Thapa",
+    "itunesTrackId": "1711535579",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/72/65/9d/72659d29-e8b7-f492-583e-c6c87c423250/42586.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-210",
+    "title": "Bachunjelilai",
+    "artist": "Ram Krishna Dhakal & Lata Mangeshkar",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2012,
+    "aliases": [
+      "bachunjeli lai",
+      "bachunjelilai"
+    ],
+    "searchQuery": "Bachunjelilai Ram Krishna Dhakal & Lata Mangeshkar",
+    "itunesTrackId": "1717736798",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/64/e4/a5/64e4a59b-bfc1-fffe-214e-f6a908f8fe1d/43712.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-211",
+    "title": "Kahile Timro Pachhauri Ma",
+    "artist": "Udit Narayan",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2004,
+    "aliases": [
+      "kahile timro pachhurima",
+      "kahile timro pachhauri",
+      "kahile timro pachauri ma"
+    ],
+    "searchQuery": "Kahile Timro Pachhauri Ma Udit Narayan",
+    "itunesTrackId": "1694484464",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/37/13/54/371354a8-e29d-86f9-b590-062aa064f05c/39863.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-212",
+    "title": "Sanu Maya",
+    "artist": "Rupak Dotel",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2017,
+    "aliases": [
+      "sanu",
+      "sanu maya"
+    ],
+    "searchQuery": "Sanu Maya Rupak Dotel",
+    "itunesTrackId": "1255542941",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/49/7f/1a/497f1a99-73de-584c-aa85-075522746375/191773470371.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-213",
+    "title": "Timle Dine Maya",
+    "artist": "Narendra Pyasi & Anjana Gurung",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2008,
+    "aliases": [
+      "timle dine maya",
+      "timile dine maya"
+    ],
+    "searchQuery": "Timle Dine Maya Narendra Pyasi & Anjana Gurung",
+    "itunesTrackId": "1793608432",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/af/27/25/af2725c3-2305-675f-a7af-29b17f171729/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-214",
+    "title": "Kina Hajur Naboleko",
+    "artist": "Sapana Shree",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2004,
+    "aliases": [
+      "kina hajur naboleko"
+    ],
+    "searchQuery": "Kina Hajur Naboleko Sapana Shree",
+    "itunesTrackId": "1698881877",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d9/b0/fd/d9b0fd24-9a60-6c2f-530f-bb63ce4c6dfd/40471.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-215",
+    "title": "Timi Ma Sanga Bhaidiye",
+    "artist": "Jagdish Samal",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2004,
+    "aliases": [
+      "timi masanga bhaidiye",
+      "timi ma sanga",
+      "timi ma sanga vaidiye"
+    ],
+    "searchQuery": "Timi Ma Sanga Bhaidiye Jagdish Samal",
+    "itunesTrackId": "451207247",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/59/c6/71/mzi.bpdvxghp.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-216",
+    "title": "Manko Jalan",
+    "artist": "Uday Sotang",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2000,
+    "aliases": [
+      "mannko jalan",
+      "manko jalan"
+    ],
+    "searchQuery": "Manko Jalan Uday Sotang",
+    "itunesTrackId": "1698888643",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d3/7d/ae/d37dae93-080a-be96-136b-0685d95502ff/40496.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-217",
+    "title": "Timilai Herne Yi Aakhama",
+    "artist": "Devika Bandana",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1995,
+    "aliases": [
+      "timilai herne yi aankhama",
+      "timilai herne",
+      "timilai herne yi akhama"
+    ],
+    "searchQuery": "Timilai Herne Yi Aakhama Devika Bandana",
+    "itunesTrackId": "1723137253",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/4a/bd/7b/4abd7b6f-918b-55d5-39e8-db8db8e05ca0/44934.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-218",
+    "title": "Pahad Ko Chuk Chuke Rail",
+    "artist": "Ram Krishna Dhakal",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2010,
+    "aliases": [
+      "pahadko chhuk chhuke",
+      "chuk chuke rail"
+    ],
+    "searchQuery": "Pahad Ko Chuk Chuke Rail Ram Krishna Dhakal",
+    "itunesTrackId": "1717733723",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/32/90/24/329024f3-a959-0e90-a52e-39296d483624/43802.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-219",
+    "title": "Timlai Bolau",
+    "artist": "Jagdish Samal",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2000,
+    "aliases": [
+      "timilai bolau",
+      "timlai bolau"
+    ],
+    "searchQuery": "Timlai Bolau Jagdish Samal",
+    "itunesTrackId": "1588795421",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/58/35/e7/5835e7c3-3094-f959-aa4b-eaf310718bb7/198002342096.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-220",
+    "title": "Timilai Roje",
+    "artist": "Rajesh Payal Rai",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2005,
+    "aliases": [
+      "timilai roje"
+    ],
+    "searchQuery": "Timilai Roje Rajesh Payal Rai",
+    "itunesTrackId": "1698881633",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ce/e9/49/cee9498b-2e76-6dc0-a8e0-631f2364bea8/40455.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-221",
+    "title": "Ma Sapanako Kura",
+    "artist": "Udit Narayan Jha",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2004,
+    "aliases": [
+      "ma sapanako kura",
+      "ma sapana ko kura"
+    ],
+    "searchQuery": "Ma Sapanako Kura Udit Narayan Jha",
+    "itunesTrackId": "1694484452",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/37/13/54/371354a8-e29d-86f9-b590-062aa064f05c/39863.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-222",
+    "title": "Chanchale Chanchale",
+    "artist": "Hari Bansha Acharya & Sukmit Gurung",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1997,
+    "aliases": [
+      "chanchale chanchale"
+    ],
+    "searchQuery": "Chanchale Chanchale Hari Bansha Acharya & Sukmit Gurung",
+    "itunesTrackId": "1680497735",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b0/e9/62/b0e962f7-c66d-482c-89fc-aa955fbce312/39105.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-223",
+    "title": "Angalo Angaloma",
+    "artist": "Bhim Tuladhar",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2010,
+    "aliases": [
+      "angalo angaloma"
+    ],
+    "searchQuery": "Angalo Angaloma Bhim Tuladhar",
+    "itunesTrackId": "1680495577",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/20/68/f4/2068f476-0efe-85a0-661e-fa0201c5b73b/37818.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-224",
+    "title": "Jhamke Fuli",
+    "artist": "Tirtha Kumari & Rachana GC",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 1987,
+    "aliases": [
+      "jhamke fuli",
+      "jhamke phuli"
+    ],
+    "searchQuery": "Jhamke Fuli Tirtha Kumari & Rachana GC",
+    "itunesTrackId": "1722229696",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c8/97/72/c8977247-cdb7-5340-2580-8df0bd22a8b8/44635.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-225",
+    "title": "Batasle Udai Lagyo",
+    "artist": "Kumar Kanchha & Asha Bhosle",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1990,
+    "aliases": [
+      "batasle udai lagyo"
+    ],
+    "searchQuery": "Batasle Udai Lagyo Kumar Kanchha & Asha Bhosle",
+    "itunesTrackId": "1694438415",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f9/70/5c/f9705ce9-1923-6deb-d40d-0a53b1de8b7d/39851.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-226",
+    "title": "Raatko Rani Fulejhai",
+    "artist": "Danny Denzongpa",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2023,
+    "aliases": [
+      "ratko rani phulejhai sajhama",
+      "raatko rani",
+      "ratko rani fulejhai"
+    ],
+    "searchQuery": "Raatko Rani Fulejhai Danny Denzongpa",
+    "itunesTrackId": "1688948041",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e2/39/91/e239912a-3b3f-9637-7554-d4ab5ff347b5/3331554182704.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-227",
+    "title": "Badal Pariko Deshbata",
+    "artist": "Raju Lama",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 1997,
+    "aliases": [
+      "badal pariko desh",
+      "badal pariko deshbata"
+    ],
+    "searchQuery": "Badal Pariko Deshbata Raju Lama",
+    "itunesTrackId": "1694440536",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2d/69/b7/2d69b70e-0329-2ce2-a62a-efdc26e39b83/39887.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-228",
+    "title": "Jaba Ma Nindrama",
+    "artist": "Sunil Bardewa",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1999,
+    "aliases": [
+      "jaba ma nindrama"
+    ],
+    "searchQuery": "Jaba Ma Nindrama Sunil Bardewa",
+    "itunesTrackId": "1694443601",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/16/aa/df/16aadfb9-95ae-5f82-b131-a4aeac6b62fb/39907.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-229",
+    "title": "Maya Meri Maya",
+    "artist": "Sanjay Shrestha",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2005,
+    "aliases": [
+      "maya meri maya"
+    ],
+    "searchQuery": "Maya Meri Maya Sanjay Shrestha",
+    "itunesTrackId": "1577243764",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7d/38/5b/7d385b46-22f9-846c-969f-8705033be12b/198000741778.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-230",
+    "title": "Anjaan Mayalu",
+    "artist": "Sanjay Shrestha",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2005,
+    "aliases": [
+      "anjan mayalu",
+      "anjaan mayalu"
+    ],
+    "searchQuery": "Anjaan Mayalu Sanjay Shrestha",
+    "itunesTrackId": "1577243763",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/7d/38/5b/7d385b46-22f9-846c-969f-8705033be12b/198000741778.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-231",
+    "title": "Kati Din Bityo",
+    "artist": "Sanjay Shrestha",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1999,
+    "aliases": [
+      "kati din bityo"
+    ],
+    "searchQuery": "Kati Din Bityo Sanjay Shrestha",
+    "itunesTrackId": "1687648248",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f1/91/be/f191be64-9747-69ab-ec8e-3c3b1d556efd/38944.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-232",
+    "title": "Priti Basyo",
+    "artist": "Nima Rumba",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2003,
+    "aliases": [
+      "preeti basyo",
+      "priti basyo"
+    ],
+    "searchQuery": "Priti Basyo Nima Rumba",
+    "itunesTrackId": "1642101036",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/0a/71/a0/0a71a058-4402-d6d3-c810-18f704ce8433/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-233",
+    "title": "Ms Catwalk",
+    "artist": "Nima Rumba",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2002,
+    "aliases": [
+      "miss catwalk",
+      "ms catwalk"
+    ],
+    "searchQuery": "Ms Catwalk Nima Rumba",
+    "itunesTrackId": "1711535054",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8c/6c/ea/8c6cea09-bae8-f2ab-8f85-2f3e4b837fc0/42584.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-234",
+    "title": "Huri Batas",
+    "artist": "Nima Rumba",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2000,
+    "aliases": [
+      "huri batas"
+    ],
+    "searchQuery": "Huri Batas Nima Rumba",
+    "itunesTrackId": "1642200513",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/46/48/b0/4648b0fd-aacf-8406-0b5e-c005cf7342e3/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-235",
+    "title": "Juneli Raat Ma",
+    "artist": "Nima Rumba",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1996,
+    "aliases": [
+      "juneli raatma",
+      "juneli rat ma"
+    ],
+    "searchQuery": "Juneli Raat Ma Nima Rumba",
+    "itunesTrackId": "1642020132",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/da/16/67/da166796-717c-27a3-bc3a-7942cea7e457/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-236",
+    "title": "Mutuchhune Lumleko Hawale",
+    "artist": "Paribesh Band",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 1998,
+    "aliases": [
+      "mutu chune lumleko",
+      "lumleko hawale",
+      "mutuchune lumleko hawale"
+    ],
+    "searchQuery": "Mutuchhune Lumleko Hawale Paribesh Band",
+    "itunesTrackId": "1219914536",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/23/97/cd/2397cd51-a38c-63b9-38f2-90b72fb00e07/191018982645.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-237",
+    "title": "Chari Udyo Badal Chhunalai",
+    "artist": "Sad Rose",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2024,
+    "aliases": [
+      "chari udyo badal chhunalai",
+      "chari udyo badal chunalai"
+    ],
+    "searchQuery": "Chari Udyo Badal Chhunalai Sad Rose",
+    "itunesTrackId": "1780963850",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e6/70/6d/e6706d62-1ce0-e72d-2428-75456e816e21/50641.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-238",
+    "title": "Chhekyo Chhekyo",
+    "artist": "Nepathya",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 1999,
+    "aliases": [
+      "dandaile chhekyo",
+      "chhekyo chhekyo deurali danda",
+      "chekyo chekyo"
+    ],
+    "searchQuery": "Chhekyo Chhekyo Nepathya",
+    "itunesTrackId": "1698890166",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/91/64/18/916418ac-a411-6482-4505-690d3b1165a2/40513.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-239",
+    "title": "Yo Mutuma Launa",
+    "artist": "Lekali Band",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 1998,
+    "aliases": [
+      "yo mutuma launa"
+    ],
+    "searchQuery": "Yo Mutuma Launa Lekali Band",
+    "itunesTrackId": "1653086203",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/45/92/c4/4592c417-4ded-688a-4b29-8ccc31298e55/8666.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-240",
+    "title": "Jaba Sandhya Hunchha",
+    "artist": "Yogeshwar Amatya",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1999,
+    "aliases": [
+      "jaba sandhya hunchha",
+      "jaba sandhya huncha"
+    ],
+    "searchQuery": "Jaba Sandhya Hunchha Yogeshwar Amatya",
+    "itunesTrackId": "1688183808",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9d/55/07/9d5507e5-7aa7-d379-fa41-6ea064ee5b6c/39022.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-241",
+    "title": "Ram Sailee",
+    "artist": "Bipul Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "easy",
+    "releaseYear": 2014,
+    "aliases": [
+      "ram sailee ode to my father",
+      "ram saili"
+    ],
+    "searchQuery": "Ram Sailee Bipul Chettri",
+    "itunesTrackId": "1710445301",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d7/90/2e/d7902ea4-a08a-8bb1-09d4-c12112936737/197189891076.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-242",
+    "title": "Deorali Darah",
+    "artist": "Bipul Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2014,
+    "aliases": [
+      "deorali darah",
+      "deurali danda"
+    ],
+    "searchQuery": "Deorali Darah Bipul Chettri",
+    "itunesTrackId": "1710445295",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d7/90/2e/d7902ea4-a08a-8bb1-09d4-c12112936737/197189891076.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-243",
+    "title": "Laampate Surati",
+    "artist": "Nepathya",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "lampate surati",
+      "laampate surati"
+    ],
+    "searchQuery": "Laampate Surati Nepathya",
+    "itunesTrackId": "1487288811",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/1d/4a/56/1d4a5673-6619-fcd9-df11-9e25963d10a4/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-244",
+    "title": "Yo Jindagani",
+    "artist": "Nepathya",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 2001,
+    "aliases": [
+      "jeevan ho gham chhaya yo jindagani",
+      "yo jindagani"
+    ],
+    "searchQuery": "Yo Jindagani Nepathya",
+    "itunesTrackId": "1694479545",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6f/a8/52/6fa852e8-aa61-0952-243b-34c1c1f828fb/39871.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-245",
+    "title": "Hidda Hiddai",
+    "artist": "1974 AD",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 2026,
+    "aliases": [
+      "hidda hiddai",
+      "hidda hiddai 1974"
+    ],
+    "searchQuery": "Hidda Hiddai 1974 AD",
+    "itunesTrackId": "1865375690",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5e/b7/51/5eb75144-ef5a-55f6-bdf3-c03a25ef5f6e/859727495756_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-246",
+    "title": "Birsera Malai",
+    "artist": "1974 AD",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2013,
+    "aliases": [
+      "birsera malai",
+      "birsera malai adrian pradhan"
+    ],
+    "searchQuery": "Birsera Malai 1974 AD",
+    "itunesTrackId": "6787063686",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/fe/23/31fe23c5-ec8a-327e-415b-3d00ebf2dfc6/198002180544.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-247",
+    "title": "Lukna Deu",
+    "artist": "The Axe",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2009,
+    "aliases": [
+      "lukna deu"
+    ],
+    "searchQuery": "Lukna Deu The Axe",
+    "itunesTrackId": "1683079288",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/cd/6b/18/cd6b181b-598d-20d7-4cc2-8fa6c437539a/38433.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-248",
+    "title": "Simana",
+    "artist": "The Axe",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2010,
+    "aliases": [
+      "simana",
+      "seemana"
+    ],
+    "searchQuery": "Simana The Axe",
+    "itunesTrackId": "1677739831",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a6/b4/60/a6b460e3-7a94-3986-389a-ac1924b5fbf9/197188413309.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-249",
+    "title": "Deurali Ko Chautarima",
+    "artist": "Sanjeep Pradhan",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2001,
+    "aliases": [
+      "deurali ko chautarima"
+    ],
+    "searchQuery": "Deurali Ko Chautarima Sanjeep Pradhan",
+    "itunesTrackId": "1702146481",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e6/1c/41/e61c414a-8380-1162-0276-0c61d225282b/41093.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-250",
+    "title": "Aare Baba Joon Jasti",
+    "artist": "Shambhujeet Baskota & Devika Bandana",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1999,
+    "aliases": [
+      "aare baba joon jasti",
+      "are baba jun jasti",
+      "are baba joon jasti",
+      "aare baba jun jasti"
+    ],
+    "searchQuery": "Aare Baba Joon Jasti Shambhujeet Baskota & Devika Bandana",
+    "itunesTrackId": "1652801659",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/46/51/5b/46515b88-6251-bbcc-a294-5eb81114a225/31.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-251",
+    "title": "Yo Raatai Ramailo",
+    "artist": "Rajesh Payal Rai & Sangita Rana Pradhan",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1999,
+    "aliases": [
+      "yo raatai ramailo",
+      "yo ratai ramailo"
+    ],
+    "searchQuery": "Yo Raatai Ramailo Rajesh Payal Rai & Sangita Rana Pradhan",
+    "itunesTrackId": "1652801667",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/46/51/5b/46515b88-6251-bbcc-a294-5eb81114a225/31.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-252",
+    "title": "Naya Naya Sajau Hai Sansar",
+    "artist": "Udit Narayan Jha & Asha Bhosle",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1988,
+    "aliases": [
+      "naya naya sajau hai sansar"
+    ],
+    "searchQuery": "Naya Naya Sajau Hai Sansar Udit Narayan Jha & Asha Bhosle",
+    "itunesTrackId": "1694444305",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9b/f9/dd/9bf9dde7-237f-f3cf-5af8-9baa56b17273/39911.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-253",
+    "title": "Juppa Tamrai Mayale",
+    "artist": "Ramchandra Kafle",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2008,
+    "aliases": [
+      "jhuppa tamrai mayale",
+      "juppa tamrai mayale"
+    ],
+    "searchQuery": "Juppa Tamrai Mayale Ramchandra Kafle",
+    "itunesTrackId": "1773079666",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/95/19/25/951925db-3abc-f227-6d59-366faa11b849/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-254",
+    "title": "Mathi Mathi",
+    "artist": "Ramchandra Kafle",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2006,
+    "aliases": [
+      "mathi mathi"
+    ],
+    "searchQuery": "Mathi Mathi Ramchandra Kafle",
+    "itunesTrackId": "1777064600",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6f/e1/93/6fe19335-4f0a-3ae2-e99c-40b9c30e718f/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-255",
+    "title": "Triveniko Mela",
+    "artist": "Akash Narayan",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2007,
+    "aliases": [
+      "tribeniko mela",
+      "triveniko mela"
+    ],
+    "searchQuery": "Triveniko Mela Akash Narayan",
+    "itunesTrackId": "1740017808",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/99/bb/07/99bb070a-4f28-5f16-7c4d-dfa4901cb02c/3831864162354.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-256",
+    "title": "Pir Lukayera Basnu Parne",
+    "artist": "Shubha Tamang",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2007,
+    "aliases": [
+      "pir lukayera",
+      "peer lukayera"
+    ],
+    "searchQuery": "Pir Lukayera Basnu Parne Shubha Tamang",
+    "itunesTrackId": "1740020433",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/17/ca/1917ca29-9282-a026-a106-e19e1434c650/3831864162071.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-257",
+    "title": "Rudai Hunchhau",
+    "artist": "Prakash Regmi",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2012,
+    "aliases": [
+      "rudai hunchhau jahile pani",
+      "rudai hunchhau",
+      "rudai hunchau"
+    ],
+    "searchQuery": "Rudai Hunchhau Prakash Regmi",
+    "itunesTrackId": "1740016279",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1b/7b/dc/1b7bdcd9-ddab-4bd8-296a-fd4263c899a9/3831864162897.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-258",
+    "title": "Phoolko Aankhama",
+    "artist": "Ani Choying Drolma",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2021,
+    "aliases": [
+      "phoolko aankhama",
+      "fulko aankhama",
+      "phulko akhama",
+      "foolko aankhama",
+      "phoolko ankhama",
+      "phulko aankhama",
+      "fulko ankhama"
+    ],
+    "searchQuery": "Phoolko Aankhama Ani Choying Drolma",
+    "itunesTrackId": "1560335207",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e7/b3/26/e7b32697-8372-639d-908f-a87998f62a98/859745598187_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-259",
+    "title": "Chari Jailaima",
+    "artist": "Bishnu Majhi",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2021,
+    "aliases": [
+      "chari jelaima",
+      "chari jailaima"
+    ],
+    "searchQuery": "Chari Jailaima Bishnu Majhi",
+    "itunesTrackId": "1605091589",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d9/ea/8c/d9ea8cd9-7e8c-b031-ac3d-0f3758ca9ffd/859752854603_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-260",
+    "title": "Resham Firiri",
+    "artist": "Buddhi Pariyar",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 1969,
+    "aliases": [
+      "resham firiri",
+      "resham phiriri"
+    ],
+    "searchQuery": "Resham Firiri Buddhi Pariyar",
+    "itunesTrackId": "1672823820",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/47/b6/87/47b68734-403d-56ca-d653-4d47d0d606fd/e69bd517-a22f-4912-8034-514c09e414ae.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-261",
+    "title": "Kaha Paryo Ghara",
+    "artist": "Bishwo Dong",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2022,
+    "aliases": [
+      "kaha paryo ghara"
+    ],
+    "searchQuery": "Kaha Paryo Ghara Bishwo Dong",
+    "itunesTrackId": "1729943372",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/bb/f4/94/bbf494e9-8345-ef3e-b20a-3038d20a70b2/197044103771_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-262",
+    "title": "Aakha Haru Sita Maile",
+    "artist": "Aruna Lama",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1978,
+    "aliases": [
+      "aakha haru sita maile",
+      "akha haru sita maile"
+    ],
+    "searchQuery": "Aakha Haru Sita Maile Aruna Lama",
+    "itunesTrackId": "1532198423",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/16/87/e4/1687e407-918f-9775-6835-8b17a8bae7af/1941570351439.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-263",
+    "title": "Sayad Timro Batoma",
+    "artist": "Raju Lama",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2003,
+    "aliases": [
+      "sayad timro batoma"
+    ],
+    "searchQuery": "Sayad Timro Batoma Raju Lama",
+    "itunesTrackId": "1694449754",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8d/c1/cb/8dc1cb39-2818-189f-fb86-edf65e7b967c/39908.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-264",
+    "title": "Mero Nepal",
+    "artist": "Raju Lama",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2012,
+    "aliases": [
+      "mero nepal"
+    ],
+    "searchQuery": "Mero Nepal Raju Lama",
+    "itunesTrackId": "587800079",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fa/db/9e/fadb9e8b-88e9-816f-54bd-10db3d0c3239/887516105180.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-265",
+    "title": "Timilai Dekhera",
+    "artist": "Raju Lama",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2003,
+    "aliases": [
+      "timilai dekhera"
+    ],
+    "searchQuery": "Timilai Dekhera Raju Lama",
+    "itunesTrackId": "1694449752",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8d/c1/cb/8dc1cb39-2818-189f-fb86-edf65e7b967c/39908.jpg/300x300bb.jpg"
   }
 ];

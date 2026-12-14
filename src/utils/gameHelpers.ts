@@ -319,8 +319,11 @@ function hashDailySeed(seed: string): number {
 }
 
 export function getDailySongSet(dateKey: string, songs: NepaliSong[]): NepaliSong[] {
-  const pool = [...songs];
-  let state = hashDailySeed(`songlessnp-daily-v2-${dateKey}`);
+  const activePool = songs.filter((s) => s.active !== false);
+  const pool = [...(activePool.length >= DAILY_SONG_COUNT ? activePool : songs)];
+  if (pool.length <= DAILY_SONG_COUNT) return pool;
+
+  let state = hashDailySeed(`songlessnp-daily-v3-${dateKey}`);
   const nextRand = () => {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     return state / 4294967296;
@@ -331,6 +334,45 @@ export function getDailySongSet(dateKey: string, songs: NepaliSong[]): NepaliSon
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
 
-  return pool.slice(0, DAILY_SONG_COUNT);
+  // Mix Easy, Normal (medium), and Hard every day (2-2-1 or 1-2-2)
+  const fifthTier: UnlimitedDifficulty = nextRand() < 0.65 ? 'easy' : 'hard';
+  const tierSlots: UnlimitedDifficulty[] = ['easy', 'medium', 'hard', 'medium', fifthTier];
+  for (let i = tierSlots.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [tierSlots[i], tierSlots[j]] = [tierSlots[j], tierSlots[i]];
+  }
+
+  const picked: NepaliSong[] = [];
+  const usedIds = new Set<string>();
+  const usedArtists = new Set<string>();
+  const usedGenres = new Set<string>();
+
+  const pickFrom = (candidates: NepaliSong[]): NepaliSong | undefined =>
+    candidates.find(
+      (s) =>
+        !usedIds.has(s.id) &&
+        !usedArtists.has(s.artist.toLowerCase()) &&
+        !usedGenres.has(s.genre),
+    ) ||
+    candidates.find(
+      (s) => !usedIds.has(s.id) && !usedArtists.has(s.artist.toLowerCase()),
+    ) ||
+    candidates.find((s) => !usedIds.has(s.id));
+
+  for (const tier of tierSlots) {
+    const tierCandidates = pool.filter(
+      (s) => (s.difficulty || 'medium') === tier && !usedIds.has(s.id),
+    );
+    const chosen = pickFrom(tierCandidates) || pickFrom(pool);
+    if (chosen) {
+      picked.push(chosen);
+      usedIds.add(chosen.id);
+      usedArtists.add(chosen.artist.toLowerCase());
+      usedGenres.add(chosen.genre);
+    }
+  }
+
+  return picked;
 }
+
 
