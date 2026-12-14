@@ -224,12 +224,12 @@ export function UnlimitedPage() {
       </div>
 
       {/* Difficulty & Genre Controls */}
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
           <div
             role="radiogroup"
             aria-label="Difficulty"
-            className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 bg-[#151A16] border border-[#262F28] rounded-xl"
+            className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 bg-[#141915] border border-[#242D26] rounded-lg"
           >
             {DIFFICULTIES.map((d) => {
               const cfg = DIFFICULTY_CONFIGS[d];
@@ -241,10 +241,10 @@ export function UnlimitedPage() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => handleDifficultyChange(d)}
-                  className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#2AC769] text-[#07110A] font-semibold'
-                      : 'text-[#BAC6BD] hover:text-[#EDF2EE]'
+                      : 'text-[#94A097] hover:text-[#EDF2EE]'
                   }`}
                 >
                   {cfg.label}
@@ -252,13 +252,13 @@ export function UnlimitedPage() {
               );
             })}
           </div>
-          <span className="text-xs text-[#94A097]">{diffConfig.description}</span>
+          <span className="text-xs text-[#8A968D]">{diffConfig.description}</span>
         </div>
 
         <div
           role="tablist"
           aria-label="Nepali music genre filter"
-          className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"
+          className="flex items-center gap-1 p-1 bg-[#141915] border border-[#242D26] rounded-lg overflow-x-auto no-scrollbar"
         >
           {GENRES.map((g) => {
             const active = g === genre;
@@ -269,10 +269,10 @@ export function UnlimitedPage() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => handleGenreChange(g)}
-                className={`min-h-[42px] sm:min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
+                className={`flex-1 sm:flex-initial min-h-[38px] sm:min-h-[34px] px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                   active
-                    ? 'bg-[#EDF2EE] text-[#0A0D0B] font-semibold'
-                    : 'bg-[#151A16] text-[#C8D3CA] border border-[#262F28] hover:bg-[#1C221D]'
+                    ? 'bg-[#232B24] text-[#EDF2EE] font-semibold'
+                    : 'text-[#8A968D] hover:text-[#EDF2EE]'
                 }`}
               >
                 {g}

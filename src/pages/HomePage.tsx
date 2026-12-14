@@ -43,21 +43,18 @@ export function HomePage() {
       <section aria-labelledby="daily-challenge-heading" className="space-y-4 sm:space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#222A24] pb-3.5 sm:pb-4">
           <div className="space-y-1 min-w-0">
-            <div className="flex items-center gap-2.5">
-              <h1
-                id="daily-challenge-heading"
-                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#EDF2EE]"
-              >
-                Today&apos;s Challenge
-              </h1>
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-[#2AC769]/15 text-[#3CE07E] border border-[#2AC769]/35">
-                Hard Mode · 0.5s
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#94A097]">
-              <span>5 Nepali Songs</span>
+            <h1
+              id="daily-challenge-heading"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#EDF2EE]"
+            >
+              Today&apos;s Challenge
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#8A968D]">
+              <span className="text-[#3CE07E] font-medium">Hard Mode</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#3CE07E]">Starts at 0.5s</span>
+              <span>Starts at 0.5s</span>
+              <span aria-hidden="true">·</span>
+              <span>5 Nepali Songs</span>
               {dailyDateKey && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -78,7 +75,7 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => setHowToPlayOpen(true)}
-            className="min-h-[36px] flex items-center text-xs font-medium text-[#94A097] hover:text-[#3CE07E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[36px] flex items-center text-xs font-medium text-[#8A968D] hover:text-[#EDF2EE] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             How to Play
           </button>
@@ -91,12 +88,12 @@ export function HomePage() {
               {dailyRounds.map((round, idx) => {
                 const isCurrent = !dailyShowFinalResults && idx === dailyRoundIndex;
                 let style =
-                  'bg-[#151A16] border-[#252E27] text-[#727F75]';
+                  'bg-[#141915] border-[#242D26] text-[#727F75]';
                 if (round.status === 'won') {
                   style =
-                    'bg-[#2AC769]/12 border-[#2AC769]/45 text-[#3CE07E]';
+                    'bg-[#2AC769]/15 border-[#2AC769]/50 text-[#3CE07E]';
                 } else if (round.status === 'lost') {
-                  style = 'bg-rose-500/12 border-rose-500/35 text-rose-300';
+                  style = 'bg-[#C92A2A]/15 border-[#C92A2A]/45 text-rose-300';
                 }
                 if (isCurrent) {
                   style += ' ring-1 ring-[#2AC769] text-[#EDF2EE]';
@@ -111,7 +108,7 @@ export function HomePage() {
                     type="button"
                     disabled={!canSwitch}
                     onClick={() => selectDailyRound(idx)}
-                    className={`min-h-[44px] sm:min-h-[38px] px-1.5 sm:px-2 rounded-xl border text-xs font-mono tabular-nums flex items-center justify-center gap-1 transition-colors ${style} ${
+                    className={`min-h-[42px] sm:min-h-[38px] px-1.5 sm:px-2 rounded-lg border text-xs font-mono tabular-nums flex items-center justify-center gap-1 transition-colors ${style} ${
                       canSwitch ? 'cursor-pointer' : 'cursor-default opacity-70'
                     }`}
                   >
@@ -130,7 +127,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => setDailyShowFinalResults(true)}
-                className="min-h-[44px] sm:min-h-[38px] px-3.5 rounded-xl bg-[#2AC769] hover:bg-[#36D677] text-[#07110A] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[42px] sm:min-h-[38px] px-3.5 rounded-lg bg-[#2AC769] hover:bg-[#36D677] text-[#07110A] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Summary
               </button>

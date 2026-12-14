@@ -22,11 +22,12 @@ export function TopBar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#0E120F]/90 backdrop-blur-md border-b border-[#222A24]">
-        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 h-12 sm:h-14 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 bg-[#0E120F] border-b border-[#222A24]">
+        <div className="max-w-4xl mx-auto px-3.5 sm:px-6 h-13 sm:h-14 flex items-center justify-between gap-3">
           <NavLink
             to="/"
-            className="flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight text-[#EDF2EE] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769] rounded-lg"
+            className="flex items-center gap-2 text-lg sm:text-xl font-bold tracking-tight text-[#EDF2EE] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769] rounded-lg"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             <BrandPulseIcon className="w-5 h-5 sm:w-6 sm:h-6 text-[#2AC769] shrink-0" />
             <span>SonglessNP</span>
@@ -37,10 +38,10 @@ export function TopBar() {
               <NavLink
                 to="/admin"
                 className={({ isActive }) =>
-                  `min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 flex items-center border transition-colors ${
+                  `min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 flex items-center border transition-colors ${
                     isActive
                       ? 'bg-[#2AC769] text-[#07110A] border-[#2AC769]'
-                      : 'bg-[#151A16] hover:bg-[#1C221D] text-[#3CE07E] border-[#2AC769]/35'
+                      : 'bg-[#151A16] hover:bg-[#1C221D] text-[#3CE07E] border-[#29322B]'
                   }`
                 }
               >
@@ -53,16 +54,16 @@ export function TopBar() {
               rel="noopener noreferrer"
               title="Support on BuyMeMomo"
               aria-label="Buy me a Nepali momo"
-              className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] p-2 rounded-xl bg-[#151A16] hover:bg-[#1C221D] border border-[#273029] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
+              className="min-h-[40px] min-w-[40px] p-2 rounded-full bg-[#151A16] hover:bg-[#1C221D] border border-[#29322B] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
             >
-              <NepaliMomoIcon className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
+              <NepaliMomoIcon className="w-5 h-5 shrink-0" />
             </a>
 
             <button
               type="button"
               onClick={() => setProfileOpen(true)}
               aria-label={user ? `Profile: ${user.displayName}` : 'Sign In'}
-              className="min-h-[44px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 flex items-center gap-2 bg-[#151A16] hover:bg-[#1C221D] text-[#EDF2EE] border border-[#273029] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
+              className="min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 flex items-center gap-2 bg-[#151A16] hover:bg-[#1C221D] text-[#EDF2EE] border border-[#29322B] transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
             >
               {user ? (
                 <>

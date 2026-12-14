@@ -1,4 +1,4 @@
-import { Search, SkipForward } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { NepaliSong } from '../../types/songless.ts';
 import { filterSongsForSearch } from '../../utils/gameHelpers.ts';
@@ -54,7 +54,7 @@ export function GuessSearchBox({
 
   const chooseSong = (song: NepaliSong) => {
     setSelectedSong(song);
-    setQuery(`${song.title} — ${song.artist}`);
+    setQuery(`${song.title} - ${song.artist}`);
     setDropdownOpen(false);
   };
 
@@ -95,39 +95,65 @@ export function GuessSearchBox({
     }
   };
 
+  const hasInput = Boolean(selectedSong) || query.trim().length > 0;
+
   return (
-    <div ref={containerRef} className="space-y-3">
+    <div ref={containerRef} className="space-y-2.5">
       <div className="relative">
-        <div className="relative flex items-center">
-          <Search
-            aria-hidden="true"
-            className="w-4 h-4 text-[#727F75] absolute left-3.5 pointer-events-none"
-          />
-          <input
-            type="text"
-            value={query}
-            disabled={disabled}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setSelectedSong(null);
-              setDropdownOpen(true);
-            }}
-            onFocus={() => {
-              if (query.trim().length > 0) setDropdownOpen(true);
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder="Type or select a Nepali song or artist..."
-            aria-label="Search Nepali song title or artist"
-            aria-autocomplete="list"
-            aria-expanded={dropdownOpen && suggestions.length > 0}
-            className="w-full min-h-[46px] pl-10 pr-4 py-2.5 bg-[#151A16] border border-[#273029] focus:border-[#2AC769]/75 rounded-xl text-base sm:text-sm text-[#EDF2EE] placeholder:text-[#727F75] focus:outline-none transition-colors duration-150 disabled:opacity-50"
-          />
+        <div className="flex items-center gap-2">
+          <div className="relative flex-1 flex items-center min-w-0">
+            <Search
+              aria-hidden="true"
+              className="w-4 h-4 text-[#7D8A80] absolute left-3.5 pointer-events-none"
+            />
+            <input
+              type="text"
+              value={query}
+              disabled={disabled}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSelectedSong(null);
+                setDropdownOpen(true);
+              }}
+              onFocus={() => {
+                if (query.trim().length > 0) setDropdownOpen(true);
+              }}
+              onKeyDown={handleKeyDown}
+              placeholder="Search a song"
+              aria-label="Search Nepali song title or artist"
+              aria-autocomplete="list"
+              aria-expanded={dropdownOpen && suggestions.length > 0}
+              className="w-full min-h-[46px] pl-10 pr-3.5 py-2.5 bg-[#161C17] border border-[#28312A] focus:border-[#2AC769] rounded-lg text-base sm:text-sm text-[#EDF2EE] placeholder:text-[#7D8A80] focus:outline-none transition-colors duration-150 disabled:opacity-50"
+            />
+          </div>
+
+          {hasInput ? (
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={handleSubmit}
+              className="min-h-[46px] px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#2AC769] hover:bg-[#36D677] text-[#07110A] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
+            >
+              Submit
+            </button>
+          ) : (
+            onSkip && (
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={onSkip}
+                className="min-h-[46px] px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#EDF2EE] hover:bg-white text-[#0A0D0B] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
+              >
+                {skipLabel ?? 'Skip'}
+              </button>
+            )
+          )}
         </div>
 
         {dropdownOpen && suggestions.length > 0 && (
           <ul
             role="listbox"
-            className="absolute z-20 left-0 right-0 mt-1.5 bg-[#151A16] border border-[#2B352D] rounded-xl overflow-hidden shadow-2xl max-h-56 sm:max-h-64 overflow-y-auto"
+            className="absolute z-30 left-0 right-0 mt-1.5 bg-[#151A16] border border-[#2B352D] rounded-lg overflow-hidden shadow-2xl max-h-56 sm:max-h-64 overflow-y-auto divide-y divide-[#202721]"
           >
             {suggestions.map((song, idx) => {
               const active = idx === highlightedIndex;
@@ -148,11 +174,11 @@ export function GuessSearchBox({
                       <div className="text-sm font-medium truncate">
                         {song.title}
                       </div>
-                      <div className="text-xs text-[#94A097] truncate">
+                      <div className="text-xs text-[#8A968D] truncate">
                         {song.artist}
                       </div>
                     </div>
-                    <span className="hidden xs:inline-block sm:inline-block text-xs text-[#727F75] whitespace-nowrap shrink-0">
+                    <span className="hidden sm:inline-block text-xs text-[#727F75] whitespace-nowrap shrink-0">
                       {song.genre}
                     </span>
                   </button>
@@ -163,45 +189,36 @@ export function GuessSearchBox({
         )}
       </div>
 
-      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
-        <div className="flex items-center justify-between sm:justify-start gap-2">
-          {onSkip && (
+      {/* Quiet secondary strip: Skip hint / Pass */}
+      <div className="flex items-center justify-between text-xs text-[#7D8A80] px-0.5">
+        <span>
+          {nextRevealLabel
+            ? `Next clip: ${nextRevealLabel}`
+            : 'Final attempt'}
+        </span>
+
+        <div className="flex items-center gap-3">
+          {hasInput && onSkip && (
             <button
               type="button"
               disabled={disabled}
               onClick={onSkip}
-              className="flex-1 sm:flex-initial min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#151A16] hover:bg-[#1C221D] text-[#D7E0D9] border border-[#273029] flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
+              className="text-[#94A097] hover:text-[#EDF2EE] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <SkipForward className="w-4 h-4 text-[#94A097] shrink-0" />
-              <span>
-                {skipLabel ??
-                  (nextRevealLabel
-                    ? `Reveal ${nextRevealLabel}`
-                    : 'Skip Song (0 pts)')}
-              </span>
+              {skipLabel ?? 'Skip'}
             </button>
           )}
-
           {onGiveUp && nextRevealLabel && (
             <button
               type="button"
               disabled={disabled}
               onClick={onGiveUp}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-medium text-[#94A097] hover:text-[#EDF2EE] bg-[#151A16]/50 sm:bg-transparent border border-[#242D26] sm:border-transparent whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="text-[#7D8A80] hover:text-[#EDF2EE] transition-colors whitespace-nowrap cursor-pointer"
             >
               Pass
             </button>
           )}
         </div>
-
-        <button
-          type="button"
-          disabled={disabled || (!selectedSong && query.trim().length === 0)}
-          onClick={handleSubmit}
-          className="w-full sm:w-auto sm:ml-auto min-h-[46px] sm:min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#2AC769] hover:bg-[#36D677] text-[#07110A] whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
-        >
-          Submit Guess
-        </button>
       </div>
     </div>
   );

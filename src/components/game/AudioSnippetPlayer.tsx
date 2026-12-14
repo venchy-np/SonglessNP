@@ -561,18 +561,37 @@ export function AudioSnippetPlayer({
 
   const unlockedPct = Math.min(100, (effectiveLimit / displayMax) * 100);
   const progressPct = Math.min(100, (elapsedSec / displayMax) * 100);
+  const markerLeftPct = Math.min(96, Math.max(4, unlockedPct));
 
   return (
-    <div className="bg-[#151A16] border border-[#262F28] rounded-xl p-4 sm:p-5 space-y-4">
-      {/* Progressive Timeline */}
-      <div className="space-y-2">
-        <div className="relative h-2.5 bg-[#0A0D0B] border border-[#242D26] rounded-full overflow-hidden">
+    <div className="pt-2 pb-1 space-y-4">
+      {/* Threshold Label + Downward Pointer + Segmented Timeline */}
+      <div className="space-y-1.5">
+        <div className="relative h-6 select-none">
           <div
-            className="absolute inset-y-0 left-0 bg-[#2C362E] transition-[width] duration-200"
+            className="absolute bottom-0 -translate-x-1/2 flex flex-col items-center transition-[left] duration-200"
+            style={{ left: `${markerLeftPct}%` }}
+          >
+            <span className="text-xs font-semibold font-mono tabular-nums text-[#EDF2EE] leading-none">
+              {isComplete ? '30s' : `${unlockedSeconds}s`}
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 10 6"
+              className="w-2.5 h-1.5 mt-1 text-[#EDF2EE] fill-current"
+            >
+              <path d="M0 0h10L5 6z" />
+            </svg>
+          </div>
+        </div>
+
+        <div className="relative h-4 sm:h-4.5 bg-[#1B221D] border border-[#29322B] rounded-md overflow-hidden">
+          <div
+            className="absolute inset-y-0 left-0 bg-[#323C34] transition-[width] duration-200"
             style={{ width: `${unlockedPct}%` }}
           />
           <div
-            className="absolute inset-y-0 left-0 bg-[#2AC769]"
+            className="absolute inset-y-0 left-0 bg-[#EDF2EE]"
             style={{ width: `${progressPct}%` }}
           />
 
@@ -583,30 +602,21 @@ export function AudioSnippetPlayer({
                 <span
                   key={sec}
                   aria-hidden="true"
-                  className="absolute inset-y-0 w-px bg-[#0A0D0B]/90"
+                  className="absolute inset-y-0 w-[2px] bg-[#0E120F]"
                   style={{ left: `${left}%` }}
                 />
               );
             })}
         </div>
-
-        <div className="flex items-center justify-between text-xs font-mono tabular-nums text-[#94A097]">
-          <span>{elapsedSec.toFixed(1)}s</span>
-          <span>
-            {isComplete
-              ? 'Full 30.0s preview unlocked'
-              : `Unlocked: ${unlockedSeconds}s of ${timelineMax}s`}
-          </span>
-        </div>
       </div>
 
-      {/* Minimalist Player Controls (Play/Pause only) */}
-      <div className="flex items-center justify-between gap-4">
+      {/* Centered Flat Green Play/Pause Circle */}
+      <div className="flex items-center justify-between gap-4 px-1">
         <button
           type="button"
           onClick={() => setMuted((m) => !m)}
           aria-label={muted ? 'Unmute audio' : 'Mute audio'}
-          className="min-h-[44px] min-w-[44px] rounded-xl border border-[#273029] bg-[#1B211C] hover:bg-[#222923] text-[#C8D3CA] flex items-center justify-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
+          className="min-h-[44px] min-w-[44px] rounded-xl text-[#8A968D] hover:text-[#EDF2EE] hover:bg-[#181E19] flex items-center justify-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769]"
         >
           <VolumeIcon muted={muted} />
         </button>
@@ -629,7 +639,7 @@ export function AudioSnippetPlayer({
                 ? 'Play instant snippet'
                 : 'Play snippet'
           }
-          className="h-14 w-14 rounded-full bg-[#2AC769] hover:bg-[#36D677] active:scale-[0.96] disabled:opacity-80 text-[#07110A] flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151A16]"
+          className="h-14 w-14 rounded-full bg-[#2AC769] hover:bg-[#36D677] active:scale-[0.96] disabled:opacity-80 text-[#07110A] flex items-center justify-center transition-transform duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2AC769] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E120F]"
         >
           {isLoadingAudio ? (
             <Loader2 className="w-6 h-6 animate-spin" />
@@ -640,8 +650,8 @@ export function AudioSnippetPlayer({
           )}
         </button>
 
-        <div className="min-w-[44px] text-right font-mono text-xs tabular-nums text-[#7C897F]">
-          {isComplete ? '30s' : `${unlockedSeconds}s`}
+        <div className="min-w-[44px] text-right font-mono text-xs tabular-nums text-[#8A968D]">
+          {elapsedSec.toFixed(1)}s
         </div>
       </div>
 

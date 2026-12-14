@@ -1,0 +1,18 @@
+{
+  "name": "SonglessNP — Nepali Music Guessing Game",
+  "short_name": "SonglessNP",
+  "description": "Guess iconic Nepali songs from progressive 0.5s audio snippets. Daily Challenge, Unlimited Mode, and Party Mode.",
+  "start_url": "/SonglessNP/",
+  "scope": "/SonglessNP/",
+  "display": "standalone",
+  "background_color": "#0E120F",
+  "theme_color": "#0E120F",
+  "icons": [
+    {
+      "src": "/SonglessNP/assets/aistudio/file_0000000002cc8211ae3cff6faa3eae3f_2cf675e6.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
