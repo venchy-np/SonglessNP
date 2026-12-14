@@ -86,6 +86,7 @@ export function SonglessBoard({
         <AudioSnippetPlayer
           songId={song.id}
           previewUrl={song.previewUrl}
+          itunesTrackId={song.itunesTrackId}
           searchQuery={song.searchQuery}
           startOffsetSec={song.startOffsetSec}
           unlockedSeconds={unlockedSeconds}

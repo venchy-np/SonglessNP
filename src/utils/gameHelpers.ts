@@ -271,3 +271,39 @@ export function isPreviousKathmanduDay(
   const diffDays = Math.round((curr.getTime() - prev.getTime()) / 86_400_000);
   return diffDays === 1;
 }
+
+export function getKathmanduDateKey(now = new Date()): string {
+  // Asia/Kathmandu is UTC+5:45 (345 minutes)
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60_000;
+  const npt = new Date(utcMs + 345 * 60_000);
+  const year = npt.getFullYear();
+  const month = String(npt.getMonth() + 1).padStart(2, '0');
+  const day = String(npt.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function hashDailySeed(seed: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    hash ^= seed.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function getDailySongSet(dateKey: string, songs: NepaliSong[]): NepaliSong[] {
+  const pool = [...songs];
+  let state = hashDailySeed(`songlessnp-daily-v2-${dateKey}`);
+  const nextRand = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(nextRand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  return pool.slice(0, DAILY_SONG_COUNT);
+}
+

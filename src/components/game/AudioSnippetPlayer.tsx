@@ -1,11 +1,18 @@
 import { Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DAILY_DURATIONS_SEC, type NepaliSong } from '../../types/songless.ts';
+import {
+  isAllowedDirectAudioUrl,
+  isApiBackendAvailable,
+  markApiBackendStatus,
+  resolveItunesSongMeta,
+} from '../../utils/itunesClient.ts';
 import { PauseGlyph, PlayGlyph, VolumeIcon } from '../icons/SonglessIcons.tsx';
 
 interface AudioSnippetPlayerProps {
   songId: string;
   previewUrl?: string | null;
+  itunesTrackId?: string;
   searchQuery?: string;
   startOffsetSec?: number;
   unlockedSeconds: number;
@@ -20,6 +27,7 @@ interface DecodedTrackEntry {
 
 const decodedCache = new Map<string, DecodedTrackEntry>();
 const inFlightDecodes = new Map<string, Promise<DecodedTrackEntry | null>>();
+const directUrlCache = new Map<string, string>();
 let sharedAudioCtx: AudioContext | null = null;
 
 function getSharedAudioContext(): AudioContext | null {
@@ -125,9 +133,67 @@ function getBestStartForLimit(entry: DecodedTrackEntry, maxSnippetSec: number): 
   return computed;
 }
 
+interface SongAudioLookupInput {
+  id: string;
+  previewUrl?: string | null;
+  itunesTrackId?: string;
+  searchQuery?: string;
+}
+
+async function fetchDirectPreviewUrl(song: SongAudioLookupInput): Promise<string | null> {
+  if (isAllowedDirectAudioUrl(song.previewUrl)) {
+    directUrlCache.set(song.id, song.previewUrl);
+    return song.previewUrl;
+  }
+  const existing = directUrlCache.get(song.id);
+  if (existing && isAllowedDirectAudioUrl(existing)) {
+    return existing;
+  }
+  const resolved = await resolveItunesSongMeta({
+    id: song.id,
+    previewUrl: song.previewUrl,
+    itunesTrackId: song.itunesTrackId,
+    searchQuery: song.searchQuery,
+  });
+  if (resolved.previewUrl) {
+    directUrlCache.set(song.id, resolved.previewUrl);
+    return resolved.previewUrl;
+  }
+  return null;
+}
+
+async function fetchAudioArrayBuffer(song: SongAudioLookupInput): Promise<ArrayBuffer | null> {
+  if (isApiBackendAvailable()) {
+    try {
+      const proxyUrl = buildAudioProxyUrl(song.id, song.previewUrl, song.searchQuery);
+      const res = await fetch(proxyUrl);
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && !ct.includes('text/html')) {
+        return await res.arrayBuffer();
+      }
+      if (res.status === 404 || ct.includes('text/html')) {
+        markApiBackendStatus(false);
+      }
+    } catch {
+      // Fall through to direct iTunes CORS fetch
+    }
+  }
+
+  const directUrl = await fetchDirectPreviewUrl(song);
+  if (!directUrl) return null;
+
+  try {
+    const res = await fetch(directUrl);
+    if (!res.ok) return null;
+    return await res.arrayBuffer();
+  } catch {
+    return null;
+  }
+}
+
 async function decodeTrackAudio(
   cacheKey: string,
-  audioUrl: string,
+  song: SongAudioLookupInput,
   maxSnippetSec: number,
 ): Promise<DecodedTrackEntry | null> {
   const cached = decodedCache.get(cacheKey);
@@ -141,9 +207,8 @@ async function decodeTrackAudio(
 
   const task = (async (): Promise<DecodedTrackEntry | null> => {
     try {
-      const res = await fetch(audioUrl);
-      if (!res.ok) return null;
-      const arrayBuf = await res.arrayBuffer();
+      const arrayBuf = await fetchAudioArrayBuffer(song);
+      if (!arrayBuf || arrayBuf.byteLength === 0) return null;
       const decoded = await ctx.decodeAudioData(arrayBuf);
       const entry: DecodedTrackEntry = {
         buffer: decoded,
@@ -168,17 +233,17 @@ async function decodeTrackAudio(
 }
 
 export function prewarmSongAudio(
-  song: Pick<NepaliSong, 'id' | 'previewUrl' | 'searchQuery'>,
+  song: Pick<NepaliSong, 'id' | 'previewUrl' | 'itunesTrackId' | 'searchQuery'>,
   maxSnippetSec = 15,
 ): void {
-  const url = buildAudioProxyUrl(song.id, song.previewUrl, song.searchQuery);
-  const cacheKey = `${song.id}:${song.previewUrl || ''}`;
-  void decodeTrackAudio(cacheKey, url, maxSnippetSec);
+  const cacheKey = `${song.id}:${song.previewUrl || song.itunesTrackId || ''}`;
+  void decodeTrackAudio(cacheKey, song, maxSnippetSec);
 }
 
 export function AudioSnippetPlayer({
   songId,
   previewUrl,
+  itunesTrackId,
   searchQuery,
   startOffsetSec,
   unlockedSeconds,
@@ -187,6 +252,8 @@ export function AudioSnippetPlayer({
 }: AudioSnippetPlayerProps) {
   const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
+  const htmlAudioRef = useRef<HTMLAudioElement | null>(null);
+  const htmlStopTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
   const playStartPerfRef = useRef<number>(0);
   const activeKeyRef = useRef<string>('');
@@ -202,19 +269,32 @@ export function AudioSnippetPlayer({
   const effectiveLimit = isComplete ? 30 : unlockedSeconds;
   const displayMax = isComplete ? 30 : timelineMax;
 
-  const audioUrl = useMemo(
-    () => buildAudioProxyUrl(songId, previewUrl, searchQuery),
-    [songId, previewUrl, searchQuery],
+  const songLookup = useMemo<SongAudioLookupInput>(
+    () => ({ id: songId, previewUrl, itunesTrackId, searchQuery }),
+    [songId, previewUrl, itunesTrackId, searchQuery],
   );
   const cacheKey = useMemo(
-    () => `${songId}:${previewUrl || ''}`,
-    [songId, previewUrl],
+    () => `${songId}:${previewUrl || itunesTrackId || ''}`,
+    [songId, previewUrl, itunesTrackId],
   );
 
   const stopPlayback = useCallback(() => {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
+    }
+    if (htmlStopTimerRef.current !== null) {
+      window.clearTimeout(htmlStopTimerRef.current);
+      htmlStopTimerRef.current = null;
+    }
+    if (htmlAudioRef.current) {
+      try {
+        htmlAudioRef.current.pause();
+        htmlAudioRef.current.src = '';
+      } catch {
+        // Ignore
+      }
+      htmlAudioRef.current = null;
     }
     if (sourceNodeRef.current) {
       try {
@@ -253,7 +333,7 @@ export function AudioSnippetPlayer({
 
     setIsDecodedReady(false);
     let cancelled = false;
-    void decodeTrackAudio(cacheKey, audioUrl, timelineMax).then((entry) => {
+    void decodeTrackAudio(cacheKey, songLookup, timelineMax).then((entry) => {
       if (cancelled || activeKeyRef.current !== cacheKey) return;
       if (entry) {
         setIsDecodedReady(true);
@@ -264,7 +344,7 @@ export function AudioSnippetPlayer({
     return () => {
       cancelled = true;
     };
-  }, [audioUrl, cacheKey, stopPlayback, timelineMax]);
+  }, [cacheKey, songLookup, stopPlayback, timelineMax]);
 
   useEffect(() => {
     return () => {
@@ -278,6 +358,9 @@ export function AudioSnippetPlayer({
         muted ? 0 : 1,
         sharedAudioCtx.currentTime,
       );
+    }
+    if (htmlAudioRef.current) {
+      htmlAudioRef.current.muted = muted;
     }
   }, [muted]);
 
@@ -343,6 +426,62 @@ export function AudioSnippetPlayer({
     [effectiveLimit, isComplete, muted, startOffsetSec, stopPlayback, tickProgress, timelineMax],
   );
 
+  const startHtmlAudioFallback = useCallback(
+    async (directUrl: string): Promise<boolean> => {
+      stopPlayback();
+      return new Promise<boolean>((resolve) => {
+        const audio = new Audio(directUrl);
+        audio.muted = muted;
+        audio.preload = 'auto';
+        htmlAudioRef.current = audio;
+
+        let settled = false;
+        const finishStart = async () => {
+          if (settled || activeKeyRef.current !== cacheKey) return;
+          settled = true;
+          try {
+            const offset = isComplete
+              ? 0
+              : Math.min(
+                  typeof startOffsetSec === 'number' && startOffsetSec > 0 ? startOffsetSec : 2,
+                  Math.max(0, (audio.duration || 30) - effectiveLimit - 0.1),
+                );
+            if (offset > 0 && Number.isFinite(offset)) {
+              audio.currentTime = offset;
+            }
+            await audio.play();
+            playStartPerfRef.current = performance.now();
+            setIsPlaying(true);
+            setAudioError(null);
+            rafRef.current = requestAnimationFrame(() => tickProgress(effectiveLimit));
+            htmlStopTimerRef.current = window.setTimeout(() => {
+              stopPlayback();
+            }, effectiveLimit * 1000);
+            resolve(true);
+          } catch {
+            stopPlayback();
+            resolve(false);
+          }
+        };
+
+        audio.onloadedmetadata = () => {
+          void finishStart();
+        };
+        audio.onended = () => {
+          stopPlayback();
+        };
+        audio.onerror = () => {
+          if (!settled) {
+            settled = true;
+            stopPlayback();
+            resolve(false);
+          }
+        };
+      });
+    },
+    [cacheKey, effectiveLimit, isComplete, muted, startOffsetSec, stopPlayback, tickProgress],
+  );
+
   const togglePlay = useCallback(async () => {
     if (isPlaying) {
       stopPlayback();
@@ -351,12 +490,7 @@ export function AudioSnippetPlayer({
     if (isLoadingAudio) return;
 
     const ctx = getSharedAudioContext();
-    if (!ctx) {
-      setAudioError('Audio playback is unavailable in this browser.');
-      return;
-    }
-
-    if (ctx.state === 'suspended') {
+    if (ctx && ctx.state === 'suspended') {
       try {
         await ctx.resume();
       } catch {
@@ -366,29 +500,49 @@ export function AudioSnippetPlayer({
 
     setAudioError(null);
     const cachedEntry = decodedCache.get(cacheKey);
-    if (cachedEntry) {
+    if (ctx && cachedEntry) {
       startBufferPlayback(ctx, cachedEntry);
       return;
     }
 
     setIsLoadingAudio(true);
-    const entry = await decodeTrackAudio(cacheKey, audioUrl, timelineMax);
-    if (activeKeyRef.current !== cacheKey) return;
-    setIsLoadingAudio(false);
-
-    if (!entry) {
-      setAudioError('Original preview could not load. Tap Play to retry.');
+    const entry = ctx
+      ? await decodeTrackAudio(cacheKey, songLookup, timelineMax)
+      : null;
+    if (activeKeyRef.current !== cacheKey) {
+      setIsLoadingAudio(false);
       return;
     }
 
-    setIsDecodedReady(true);
-    startBufferPlayback(ctx, entry);
+    if (ctx && entry) {
+      setIsLoadingAudio(false);
+      setIsDecodedReady(true);
+      startBufferPlayback(ctx, entry);
+      return;
+    }
+
+    // Fallback to direct HTML5 Audio element if Web Audio fetch/decode fails
+    const directUrl = await fetchDirectPreviewUrl(songLookup);
+    if (activeKeyRef.current !== cacheKey) {
+      setIsLoadingAudio(false);
+      return;
+    }
+    if (directUrl) {
+      const ok = await startHtmlAudioFallback(directUrl);
+      setIsLoadingAudio(false);
+      if (ok) return;
+    } else {
+      setIsLoadingAudio(false);
+    }
+
+    setAudioError('Original preview could not load. Tap Play to retry.');
   }, [
-    audioUrl,
     cacheKey,
     isLoadingAudio,
     isPlaying,
+    songLookup,
     startBufferPlayback,
+    startHtmlAudioFallback,
     stopPlayback,
     timelineMax,
   ]);

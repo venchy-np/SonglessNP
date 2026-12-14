@@ -21,6 +21,11 @@ import {
 } from '../components/icons/SonglessIcons.tsx';
 import { buildAudioProxyUrl } from '../components/game/AudioSnippetPlayer.tsx';
 import { useSongless } from '../context/SonglessContext.tsx';
+import {
+  isAllowedDirectAudioUrl,
+  isApiBackendAvailable,
+  resolveItunesSongMeta,
+} from '../utils/itunesClient.ts';
 import { NEPALI_CATALOG_SEED } from '../data/nepaliCatalogSeed.ts';
 import { backend } from '../services/backend/index.ts';
 import type {
@@ -150,12 +155,34 @@ export function AdminPage() {
     };
   }, [stopAudition]);
 
-  const toggleAudition = (key: string, url: string, startSec = 0) => {
+  const toggleAudition = async (
+    key: string,
+    song: {
+      id: string;
+      previewUrl?: string | null;
+      itunesTrackId?: string;
+      searchQuery?: string;
+    },
+    startSec = 0,
+  ) => {
     if (playingPreviewKey === key) {
       stopAudition();
       return;
     }
     stopAudition();
+
+    let url = '';
+    if (isAllowedDirectAudioUrl(song.previewUrl)) {
+      url = song.previewUrl;
+    } else if (isApiBackendAvailable()) {
+      url = buildAudioProxyUrl(song.id, song.previewUrl, song.searchQuery);
+    } else {
+      const meta = await resolveItunesSongMeta(song);
+      url = meta.previewUrl || '';
+    }
+
+    if (!url) return;
+
     const audio = new Audio(url);
     audioRef.current = audio;
     setPlayingPreviewKey(key);
@@ -748,10 +775,10 @@ export function AdminPage() {
                     {itunesResults.map((cand) => {
                       const previewKey = `itunes-${cand.trackId}`;
                       const isAuditioning = playingPreviewKey === previewKey;
-                      const proxySrc = buildAudioProxyUrl(
-                        `preview-${cand.trackId}`,
-                        cand.previewUrl,
-                      );
+                      const previewSong = {
+                        id: `preview-${cand.trackId}`,
+                        previewUrl: cand.previewUrl,
+                      };
                       return (
                         <div
                           key={cand.trackId}
@@ -784,7 +811,7 @@ export function AdminPage() {
                             <button
                               type="button"
                               aria-label={isAuditioning ? 'Pause preview' : 'Preview audio'}
-                              onClick={() => toggleAudition(previewKey, proxySrc)}
+                              onClick={() => void toggleAudition(previewKey, previewSong)}
                               className="min-h-[36px] min-w-[36px] rounded-full bg-[#1C221D] hover:bg-[#242D26] text-[#EDF2EE] flex items-center justify-center cursor-pointer"
                             >
                               {isAuditioning ? (
@@ -996,11 +1023,6 @@ export function AdminPage() {
                 {filteredSongs.map((song, idx) => {
                   const previewKey = `lib-${song.id}`;
                   const isAuditioning = playingPreviewKey === previewKey;
-                  const audioSrc = buildAudioProxyUrl(
-                    song.id,
-                    song.previewUrl,
-                    song.searchQuery,
-                  );
                   const isSeedOnly = seedIdSet.has(song.id);
 
                   return (
@@ -1015,9 +1037,9 @@ export function AdminPage() {
                           type="button"
                           aria-label={isAuditioning ? 'Pause preview' : `Play ${song.title}`}
                           onClick={() =>
-                            toggleAudition(
+                            void toggleAudition(
                               previewKey,
-                              audioSrc,
+                              song,
                               song.startOffsetSec ?? 0,
                             )
                           }
@@ -1038,9 +1060,9 @@ export function AdminPage() {
                           type="button"
                           aria-label={isAuditioning ? 'Pause preview' : `Play ${song.title}`}
                           onClick={() =>
-                            toggleAudition(
+                            void toggleAudition(
                               previewKey,
-                              audioSrc,
+                              song,
                               song.startOffsetSec ?? 0,
                             )
                           }

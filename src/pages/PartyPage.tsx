@@ -474,6 +474,7 @@ export function PartyPage() {
           <AudioSnippetPlayer
             songId={room.currentSongId}
             previewUrl={currentPartySong?.previewUrl}
+            itunesTrackId={currentPartySong?.itunesTrackId}
             searchQuery={currentPartySong?.searchQuery}
             startOffsetSec={currentPartySong?.startOffsetSec}
             unlockedSeconds={partyUnlockedSec}
@@ -578,6 +579,7 @@ export function PartyPage() {
           <AudioSnippetPlayer
             songId={room.lastReveal.song.id}
             previewUrl={room.lastReveal.song.previewUrl}
+            itunesTrackId={room.lastReveal.song.itunesTrackId}
             searchQuery={room.lastReveal.song.searchQuery}
             startOffsetSec={room.lastReveal.song.startOffsetSec}
             unlockedSeconds={30}

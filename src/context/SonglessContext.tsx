@@ -24,9 +24,17 @@ import {
 import {
   createEmptyStats,
   evaluateSmartInput,
+  getDailySongSet,
+  getKathmanduDateKey,
   getPointsForAttempt,
   isPreviousKathmanduDay,
 } from '../utils/gameHelpers.ts';
+import {
+  batchLookupItunesByIds,
+  isApiBackendAvailable,
+  markApiBackendStatus,
+  type ResolvedItunesMeta,
+} from '../utils/itunesClient.ts';
 
 const ADMIN_EMAIL = 'sajandahal794@gmail.com';
 const LOCAL_STATS_KEY = 'songlessnp_stats_v2';
@@ -170,12 +178,25 @@ function writeLocalDaily(payload: LocalDailyPayload): void {
 export function SonglessProvider({ children }: { children: ReactNode }) {
   const [serverSongs, setServerSongs] = useState<NepaliSong[]>(NEPALI_CATALOG_SEED);
   const [firestoreSongs, setFirestoreSongs] = useState<NepaliSong[]>([]);
+  const [itunesMetaMap, setItunesMetaMap] = useState<Record<string, ResolvedItunesMeta>>({});
   const [catalogLoading, setCatalogLoading] = useState(true);
 
-  const [dailyDateKey, setDailyDateKey] = useState('');
-  const [dailySongIds, setDailySongIds] = useState<string[]>([]);
+  const initialDaily = useMemo(() => {
+    const dk = getKathmanduDateKey();
+    const ids = getDailySongSet(dk, NEPALI_CATALOG_SEED).map((s) => s.id);
+    return { dateKey: dk, songIds: ids };
+  }, []);
+
+  const [dailyDateKey, setDailyDateKey] = useState(initialDaily.dateKey);
+  const [dailySongIds, setDailySongIds] = useState<string[]>(initialDaily.songIds);
   const [dailyRoundIndex, setDailyRoundIndex] = useState(0);
-  const [dailyRounds, setDailyRounds] = useState<DailyRoundResult[]>([]);
+  const [dailyRounds, setDailyRounds] = useState<DailyRoundResult[]>(() => {
+    const local = readLocalDaily(initialDaily.dateKey);
+    if (local && local.songIds.join(',') === initialDaily.songIds.join(',')) {
+      return local.rounds;
+    }
+    return makeEmptyRounds(initialDaily.songIds);
+  });
   const [dailyTotalScore, setDailyTotalScore] = useState(0);
   const [dailyCompleted, setDailyCompleted] = useState(false);
   const [dailyShowFinalResults, setDailyShowFinalResults] = useState(false);
@@ -240,58 +261,144 @@ export function SonglessProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const enrichMissingItunesMetadata = useCallback(
+    async (songsToEnrich: NepaliSong[], priorityIds: string[]) => {
+      const prioritySet = new Set(priorityIds);
+      const priorityTrackIds: string[] = [];
+      const remainingTrackIds: string[] = [];
+
+      for (const s of songsToEnrich) {
+        if (s.previewUrl || !s.itunesTrackId) continue;
+        if (prioritySet.has(s.id)) {
+          priorityTrackIds.push(s.itunesTrackId);
+        } else {
+          remainingTrackIds.push(s.itunesTrackId);
+        }
+      }
+
+      if (priorityTrackIds.length > 0) {
+        const pMap = await batchLookupItunesByIds(priorityTrackIds);
+        if (pMap.size > 0) {
+          setItunesMetaMap((prev) => {
+            const next = { ...prev };
+            for (const [trackId, meta] of pMap.entries()) {
+              next[trackId] = meta;
+            }
+            return next;
+          });
+        }
+      }
+
+      if (remainingTrackIds.length > 0) {
+        const restMap = await batchLookupItunesByIds(remainingTrackIds);
+        if (restMap.size > 0) {
+          setItunesMetaMap((prev) => {
+            const next = { ...prev };
+            for (const [trackId, meta] of restMap.entries()) {
+              next[trackId] = meta;
+            }
+            return next;
+          });
+        }
+      }
+    },
+    [],
+  );
+
   const refreshCatalog = useCallback(
     async (includeInactive = isAdmin) => {
       try {
+        const tryApi = isApiBackendAvailable();
         const [catRes, dailyRes, dbSongs] = await Promise.all([
-          fetch('/api/catalog'),
-          fetch('/api/daily'),
+          tryApi ? fetch('/api/catalog').catch(() => null) : Promise.resolve(null),
+          tryApi ? fetch('/api/daily').catch(() => null) : Promise.resolve(null),
           backend.catalog.listSongs(includeInactive).catch(() => []),
         ]);
 
         let baseSongs = NEPALI_CATALOG_SEED;
-        if (catRes.ok) {
-          const catData = (await catRes.json()) as { songs?: NepaliSong[] };
-          if (Array.isArray(catData.songs) && catData.songs.length > 0) {
-            baseSongs = catData.songs;
-            setServerSongs(catData.songs);
+        let gotServerCatalog = false;
+        if (catRes?.ok && (catRes.headers.get('content-type') || '').includes('application/json')) {
+          try {
+            const catData = (await catRes.json()) as { songs?: NepaliSong[] };
+            if (Array.isArray(catData.songs) && catData.songs.length > 0) {
+              baseSongs = catData.songs;
+              setServerSongs(catData.songs);
+              gotServerCatalog = true;
+            }
+          } catch {
+            // Fall back to seed catalog
           }
+        } else if (tryApi && catRes) {
+          markApiBackendStatus(false);
         }
 
         setFirestoreSongs(dbSongs);
 
-        const mergedIds = new Set<string>(baseSongs.map((s) => s.id));
+        const activeMap = new Map<string, NepaliSong>();
+        for (const s of baseSongs) {
+          if (s.active !== false) activeMap.set(s.id, s);
+        }
         for (const s of dbSongs) {
-          if (s.active !== false) mergedIds.add(s.id);
-          else mergedIds.delete(s.id);
+          if (s.active !== false) activeMap.set(s.id, s);
+          else activeMap.delete(s.id);
+        }
+        const activePool = Array.from(activeMap.values());
+        const mergedIds = new Set<string>(activeMap.keys());
+
+        let resolvedDateKey = getKathmanduDateKey();
+        let defaultDailyIds = getDailySongSet(resolvedDateKey, activePool).map((s) => s.id);
+
+        if (
+          gotServerCatalog &&
+          dailyRes?.ok &&
+          (dailyRes.headers.get('content-type') || '').includes('application/json')
+        ) {
+          try {
+            const dailyData = (await dailyRes.json()) as {
+              dateKey?: string;
+              songIds?: string[];
+            };
+            if (
+              dailyData.dateKey &&
+              Array.isArray(dailyData.songIds) &&
+              dailyData.songIds.length === DAILY_SONG_COUNT
+            ) {
+              resolvedDateKey = dailyData.dateKey;
+              defaultDailyIds = dailyData.songIds;
+            }
+          } catch {
+            // Keep deterministic client daily selection
+          }
         }
 
-        if (dailyRes.ok) {
-          const dailyData = (await dailyRes.json()) as {
-            dateKey: string;
-            songIds: string[];
-          };
+        const customSchedule = await backend.catalog
+          .getDailySchedule(resolvedDateKey)
+          .catch(() => null);
 
-          const customSchedule = await backend.catalog
-            .getDailySchedule(dailyData.dateKey)
-            .catch(() => null);
+        const effectiveIds =
+          customSchedule &&
+          customSchedule.songIds.length === DAILY_SONG_COUNT &&
+          customSchedule.songIds.every((id) => mergedIds.has(id))
+            ? customSchedule.songIds
+            : defaultDailyIds;
 
-          const effectiveIds =
-            customSchedule &&
-            customSchedule.songIds.length === DAILY_SONG_COUNT &&
-            customSchedule.songIds.every((id) => mergedIds.has(id))
-              ? customSchedule.songIds
-              : dailyData.songIds;
+        applyDailySelection(resolvedDateKey, effectiveIds);
 
-          applyDailySelection(dailyData.dateKey, effectiveIds);
-        }
+        // Background-enrich previewUrl & artworkUrl via CORS-enabled iTunes lookup
+        void enrichMissingItunesMetadata(activePool, effectiveIds);
       } catch {
-        // Fallback cleanly to seed catalog if network temporarily blips
+        // Fallback cleanly to deterministic seed catalog
+        const fallbackDate = getKathmanduDateKey();
+        const fallbackIds = getDailySongSet(fallbackDate, NEPALI_CATALOG_SEED).map(
+          (s) => s.id,
+        );
+        applyDailySelection(fallbackDate, fallbackIds);
+        void enrichMissingItunesMetadata(NEPALI_CATALOG_SEED, fallbackIds);
       } finally {
         setCatalogLoading(false);
       }
     },
-    [applyDailySelection, isAdmin],
+    [applyDailySelection, enrichMissingItunesMetadata, isAdmin],
   );
 
   useEffect(() => {
@@ -307,19 +414,30 @@ export function SonglessProvider({ children }: { children: ReactNode }) {
   const allCatalogSongs = useMemo(() => {
     const map = new Map<string, NepaliSong>();
     for (const s of serverSongs) {
-      map.set(s.id, { ...s, active: s.active !== false });
+      const itunesMeta = s.itunesTrackId ? itunesMetaMap[s.itunesTrackId] : undefined;
+      map.set(s.id, {
+        ...s,
+        previewUrl: s.previewUrl || itunesMeta?.previewUrl || null,
+        artworkUrl: s.artworkUrl || itunesMeta?.artworkUrl || null,
+        active: s.active !== false,
+      });
     }
     for (const fsSong of firestoreSongs) {
       const existing = map.get(fsSong.id);
+      const itunesMeta = fsSong.itunesTrackId
+        ? itunesMetaMap[fsSong.itunesTrackId]
+        : undefined;
       map.set(fsSong.id, {
         ...existing,
         ...fsSong,
-        artworkUrl: fsSong.artworkUrl || existing?.artworkUrl || null,
-        previewUrl: fsSong.previewUrl || existing?.previewUrl || null,
+        artworkUrl:
+          fsSong.artworkUrl || existing?.artworkUrl || itunesMeta?.artworkUrl || null,
+        previewUrl:
+          fsSong.previewUrl || existing?.previewUrl || itunesMeta?.previewUrl || null,
       });
     }
     return Array.from(map.values());
-  }, [serverSongs, firestoreSongs]);
+  }, [serverSongs, firestoreSongs, itunesMetaMap]);
 
   const catalog = useMemo(
     () => allCatalogSongs.filter((s) => s.active !== false),
