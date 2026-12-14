@@ -14,6 +14,7 @@ export interface NepaliSong {
   title: string;
   artist: string;
   genre: SongGenre;
+  difficulty: UnlimitedDifficulty;
   releaseYear: number;
   aliases: string[];
   searchQuery: string;
@@ -75,21 +76,21 @@ export const DIFFICULTY_CONFIGS: Record<UnlimitedDifficulty, DifficultyConfig> =
   easy: {
     id: 'easy',
     label: 'Easy',
-    description: 'Starts at 3s · max 100 pts',
+    description: 'Popular hits · starts at 3s · max 100 pts',
     durationsSec: [3, 6, 10, 15, 22],
     pointsByStep: [100, 80, 60, 40, 20],
   },
   medium: {
     id: 'medium',
     label: 'Medium',
-    description: 'Starts at 1s · max 150 pts',
+    description: 'Moderate cuts · starts at 1s · max 150 pts',
     durationsSec: [1, 2, 4, 8, 15],
     pointsByStep: [150, 120, 90, 60, 30],
   },
   hard: {
     id: 'hard',
     label: 'Hard',
-    description: 'Starts at 0.5s · max 200 pts',
+    description: 'Deep cuts & classics · starts at 0.5s · max 200 pts',
     durationsSec: [0.5, 1, 2, 4, 8],
     pointsByStep: [200, 160, 120, 80, 40],
   },

@@ -374,6 +374,7 @@ async function resolveItunesTrack(
       title: song.title,
       artist: song.artist,
       genre: 'Indie & Acoustic',
+      difficulty: 'medium',
       releaseYear: 2020,
       aliases: song.aliases || [],
       searchQuery: song.searchQuery,

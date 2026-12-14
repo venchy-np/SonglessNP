@@ -41,6 +41,7 @@ export function createSupabaseBackendStub(): SonglessBackend {
     catalog: {
       listSongs: async () => notConfigured(),
       saveSong: async () => notConfigured(),
+      bulkSaveSongs: async () => notConfigured(),
       deleteSong: async () => notConfigured(),
       seedCatalog: async () => notConfigured(),
       getDailySchedule: async () => notConfigured(),

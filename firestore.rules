@@ -201,6 +201,7 @@ service cloud.firestore {
           'title',
           'artist',
           'genre',
+          'difficulty',
           'releaseYear',
           'aliases',
           'searchQuery',
@@ -216,6 +217,7 @@ service cloud.firestore {
           'title',
           'artist',
           'genre',
+          'difficulty',
           'releaseYear',
           'aliases',
           'searchQuery',
@@ -231,6 +233,7 @@ service cloud.firestore {
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
         && data.artist is string && data.artist.size() >= 1 && data.artist.size() <= 160
         && data.genre in ['Indie & Acoustic', 'Rock & Folk', 'Pop & Evergreen', 'Hip-Hop & Rap']
+        && data.difficulty in ['easy', 'medium', 'hard']
         && data.releaseYear is int && data.releaseYear >= 1950 && data.releaseYear <= 2035
         && data.aliases is list && data.aliases.size() <= 20
         && (data.aliases.size() == 0 || data.aliases[0] is string)
@@ -389,6 +392,7 @@ service cloud.firestore {
           'title',
           'artist',
           'genre',
+          'difficulty',
           'releaseYear',
           'aliases',
           'searchQuery',

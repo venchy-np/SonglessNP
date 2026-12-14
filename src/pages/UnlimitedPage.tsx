@@ -198,7 +198,20 @@ export function UnlimitedPage() {
     [catalog],
   );
 
+  const getPoolForMode = useCallback(
+    (diff: UnlimitedDifficulty, g: GenreCategory) => {
+      const gPool = getPoolForGenre(g);
+      const diffMatches = gPool.filter((s) => (s.difficulty ?? 'medium') === diff);
+      return diffMatches.length > 0 ? diffMatches : gPool;
+    },
+    [getPoolForGenre],
+  );
+
   const genrePool = useMemo(() => getPoolForGenre(genre), [getPoolForGenre, genre]);
+  const activeTierPool = useMemo(
+    () => getPoolForMode(difficulty, genre),
+    [getPoolForMode, difficulty, genre],
+  );
 
   // Bootstrap distinct 5-song sets independently for Easy, Medium, and Hard once catalog loads
   useEffect(() => {
@@ -221,7 +234,7 @@ export function UnlimitedPage() {
 
       for (const d of DIFFICULTIES) {
         if (next[d].setSongs.length > 0) continue;
-        const pool = getPoolForGenre(next[d].setGenre);
+        const pool = getPoolForMode(d, next[d].setGenre);
         if (pool.length === 0) continue;
 
         const picked = pickSongSetForDifficulty(
@@ -245,7 +258,7 @@ export function UnlimitedPage() {
 
       return next;
     });
-  }, [catalog.length, getPoolForGenre]);
+  }, [catalog.length, getPoolForMode]);
 
   // Prewarm active & next song in the active difficulty's set
   useEffect(() => {
@@ -264,7 +277,7 @@ export function UnlimitedPage() {
       targetGenre: GenreCategory,
       incrementSetCount: boolean,
     ) => {
-      const pool = getPoolForGenre(targetGenre);
+      const pool = getPoolForMode(targetDiff, targetGenre);
       setSessions((prev) => {
         const current = prev[targetDiff];
         const prevIds = new Set(current.setSongs.map((s) => s.id));
@@ -297,7 +310,7 @@ export function UnlimitedPage() {
         };
       });
     },
-    [getPoolForGenre],
+    [getPoolForMode],
   );
 
   const handleGenreChange = (nextGenre: GenreCategory) => {
@@ -553,7 +566,9 @@ export function UnlimitedPage() {
               );
             })}
           </div>
-          <span className="text-xs text-[#8A968D]">{diffConfig.description}</span>
+          <span className="text-xs text-[#8A968D]">
+            {diffConfig.description} · {activeTierPool.length} tracks
+          </span>
         </div>
 
         <div

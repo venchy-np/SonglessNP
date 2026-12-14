@@ -1,4 +1,4 @@
-// Auto-generated Nepali catalog seed with tracks from user playlist
+// Auto-generated Nepali catalog seed with popularity difficulty tiers & verified iTunes tracks
 import type { NepaliSong } from "../types/songless.ts";
 
 export const NEPALI_CATALOG_SEED: NepaliSong[] = [
@@ -7,6 +7,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Chitthi Bhitra",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2018,
     "aliases": [
       "chithi bhitra",
@@ -21,6 +22,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hataarindai, Bataasindai",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2019,
     "aliases": [
       "hatarindai batasindai",
@@ -35,6 +37,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Phutki Jaaney Jovan",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2020,
     "aliases": [
       "phutki jane jowan",
@@ -49,6 +52,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sasto Mutu",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2021,
     "aliases": [
       "sasto mutu"
@@ -62,6 +66,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Naganya Maya",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2021,
     "aliases": [
       "naganya maya"
@@ -75,6 +80,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Suna Kaanchi",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2023,
     "aliases": [
       "suna kanchi"
@@ -88,6 +94,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hawaijahaj",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2016,
     "aliases": [
       "hawai jahaj"
@@ -101,6 +108,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Syndicate",
     "artist": "Bipul Chettri",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2014,
     "aliases": [
       "syndicate bipul"
@@ -114,6 +122,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Asaar",
     "artist": "Bipul Chettri",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2014,
     "aliases": [
       "asar",
@@ -128,6 +137,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Wildfire (Dadhelo)",
     "artist": "Bipul Chettri",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2014,
     "aliases": [
       "dadhelo",
@@ -142,6 +152,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kasari Bhanu",
     "artist": "Swoopna Suman",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2016,
     "aliases": [
       "kasari bhanu",
@@ -156,6 +167,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Baacha Bhayo",
     "artist": "Swoopna Suman",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2022,
     "aliases": [
       "bacha bhayo",
@@ -170,6 +182,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "K Saro Ramri Bhako",
     "artist": "Swoopna Suman",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2018,
     "aliases": [
       "k saaro ramri bhako",
@@ -184,6 +197,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Je Chhau Timi",
     "artist": "Swoopna Suman",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2020,
     "aliases": [
       "je chau timi"
@@ -197,6 +211,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Najeek",
     "artist": "Bartika Eam Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2018,
     "aliases": [
       "najik",
@@ -211,6 +226,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Timi Ra, Ma",
     "artist": "Bartika Eam Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2018,
     "aliases": [
       "timi ra ma"
@@ -224,6 +240,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Thamana Haat",
     "artist": "Samir Shrestha",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2021,
     "aliases": [
       "thamana hat"
@@ -237,6 +254,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hera Na",
     "artist": "Samir Shrestha",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2022,
     "aliases": [
       "herana"
@@ -250,6 +268,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kasari",
     "artist": "Yabesh Thapa",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2021,
     "aliases": [
       "kasari yabesh"
@@ -263,6 +282,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Bardali",
     "artist": "Sushant KC",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2024,
     "aliases": [
       "bardali sushant kc"
@@ -276,6 +296,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sarangi",
     "artist": "Sushant KC",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2022,
     "aliases": [
       "sarangi sushant"
@@ -289,6 +310,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Maya Ma",
     "artist": "Sushant KC",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2018,
     "aliases": [
       "maya ma sushant"
@@ -302,6 +324,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Taal Ko Pani",
     "artist": "Nepathya",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2005,
     "aliases": [
       "tal ko pani",
@@ -316,6 +339,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Resham",
     "artist": "Nepathya",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2003,
     "aliases": [
       "resham firiri"
@@ -329,6 +353,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Bhedako Oon Jasto",
     "artist": "Nepathya",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2003,
     "aliases": [
       "bhedako un jasto"
@@ -342,6 +367,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Parelima",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2002,
     "aliases": [
       "pareli ma"
@@ -355,6 +381,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Yo Mann Ta Mero Nepali Ho",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2004,
     "aliases": [
       "yo man ta mero nepali ho"
@@ -368,6 +395,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Pahilo Junima",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2002,
     "aliases": [
       "pahilo juni ma"
@@ -381,6 +409,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hong Kong Pokhara",
     "artist": "Kandara",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 1998,
     "aliases": [
       "hongkong pokhara"
@@ -394,6 +423,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Komal Tyo Timro",
     "artist": "Sabin Rai",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2003,
     "aliases": [
       "komal tyo timro badan"
@@ -407,6 +437,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Guras Ko Fed Muni",
     "artist": "Sabin Rai",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2005,
     "aliases": [
       "gurans ko fed muni"
@@ -420,6 +451,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Dobato Ma",
     "artist": "Nabin K Bhattarai",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2000,
     "aliases": [
       "dobato ma"
@@ -433,6 +465,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Raat Bityo",
     "artist": "Nabin K Bhattarai",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2001,
     "aliases": [
       "rat bityo"
@@ -446,6 +479,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ritu",
     "artist": "Deepak Bajracharya",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2002,
     "aliases": [
       "ritu deepak"
@@ -459,6 +493,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Phul Butte Sari",
     "artist": "Milan Newar",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2020,
     "aliases": [
       "phulbutte sari",
@@ -473,6 +508,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kutu Ma Kutu",
     "artist": "Rajanraj Siwakoti & Melina Rai",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2017,
     "aliases": [
       "kutuma kutu"
@@ -486,6 +522,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Yo Prasanga",
     "artist": "Yama Buddha",
     "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
     "releaseYear": 2013,
     "aliases": [
       "yo prasanga yama buddha"
@@ -499,6 +536,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Aama",
     "artist": "Yama Buddha",
     "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
     "releaseYear": 2012,
     "aliases": [
       "ama yama buddha"
@@ -512,6 +550,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kathaa",
     "artist": "VTEN",
     "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
     "releaseYear": 2019,
     "aliases": [
       "katha vten"
@@ -525,6 +564,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Balidan",
     "artist": "Balen",
     "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
     "releaseYear": 2019,
     "aliases": [
       "balidan balen"
@@ -538,6 +578,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kalo/Seto",
     "artist": "Purna Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2023,
     "aliases": [
       "kalo seto",
@@ -553,6 +594,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Timro Pratiksa",
     "artist": "Shallum Lama",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2024,
     "aliases": [
       "timro pratiksa",
@@ -567,6 +609,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Mari Jau 2",
     "artist": "Bikki Gurung",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2018,
     "aliases": [
       "mari jau 2",
@@ -581,6 +624,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Manaka kura",
     "artist": "Purna Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2022,
     "aliases": [
       "manaka kura",
@@ -595,6 +639,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Muskan",
     "artist": "AXIX",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2023,
     "aliases": [
       "muskan"
@@ -608,6 +653,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Radha",
     "artist": "Swoopna Suman",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2025,
     "aliases": [
       "radha"
@@ -621,6 +667,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kholai Khola",
     "artist": "Neetesh Jung Kunwar",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2021,
     "aliases": [
       "kholai khola",
@@ -635,6 +682,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Aparibhasit",
     "artist": "Swar",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2022,
     "aliases": [
       "aparibhasit"
@@ -648,6 +696,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Jati Maya Laye Pani",
     "artist": "Arun Thapa",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2008,
     "aliases": [
       "jati maya laye pani",
@@ -662,6 +711,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hawa Jastai",
     "artist": "Tunna Bell Thapa",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2023,
     "aliases": [
       "hawa jastai",
@@ -676,6 +726,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Rail Lai Ma",
     "artist": "Trishna Gurung",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2017,
     "aliases": [
       "rail lai ma",
@@ -690,6 +741,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Farkanna Hola",
     "artist": "John Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2023,
     "aliases": [
       "farkanna hola",
@@ -704,6 +756,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Basanta",
     "artist": "Jptrockerz",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2022,
     "aliases": [
       "basanta"
@@ -717,6 +770,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hitaiko Maya",
     "artist": "Neetesh Jung Kunwar",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2023,
     "aliases": [
       "hitaiko maya",
@@ -731,6 +785,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Chaubandi Choli",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2008,
     "aliases": [
       "chaubandi choli",
@@ -745,6 +800,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Maya",
     "artist": "Sabin Rai",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2009,
     "aliases": [
       "maya"
@@ -758,6 +814,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Putali",
     "artist": "The Elements",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2019,
     "aliases": [
       "putali"
@@ -771,6 +828,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Budho Bhaiyo",
     "artist": "The Firantee",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2025,
     "aliases": [
       "budho bhaiyo",
@@ -785,6 +843,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Furfuri",
     "artist": "Kuma Sagar",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2024,
     "aliases": [
       "furfuri"
@@ -798,6 +857,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sangai Bachauna",
     "artist": "Monkey Temple",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2019,
     "aliases": [
       "sangai bachauna",
@@ -812,6 +872,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Gurasai Fulyo (Live)",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2026,
     "aliases": [
       "gurasai fulyo live",
@@ -827,6 +888,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sahara",
     "artist": "Tribal Rain",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2022,
     "aliases": [
       "sahara"
@@ -840,6 +902,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Nidari (Ko Nimti)",
     "artist": "Bartika Eam Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2018,
     "aliases": [
       "nidari ko nimti",
@@ -855,6 +918,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Maski Maski",
     "artist": "Mt.8848",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2022,
     "aliases": [
       "maski maski",
@@ -869,6 +933,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kehi Mitho Baat Gara",
     "artist": "Narayan Gopal",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2001,
     "aliases": [
       "kehi mitho baat gara",
@@ -883,6 +948,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ek Choti",
     "artist": "AXIX",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2023,
     "aliases": [
       "ek choti",
@@ -897,6 +963,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Tadha",
     "artist": "Sugam Pokharel",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2004,
     "aliases": [
       "tadha"
@@ -910,6 +977,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Samjliney Mutu",
     "artist": "The Edge Band",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2020,
     "aliases": [
       "samjliney mutu",
@@ -924,6 +992,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sanjha Pakha",
     "artist": "Nabin K Bhattarai",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2010,
     "aliases": [
       "sanjha pakha",
@@ -938,6 +1007,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Samhalinchha Kahile Mann",
     "artist": "Sugam Pokharel",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2023,
     "aliases": [
       "samhalinchha kahile mann",
@@ -952,6 +1022,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Maili",
     "artist": "Ankita Pun",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2022,
     "aliases": [
       "maili"
@@ -965,6 +1036,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sambodhan",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2001,
     "aliases": [
       "sambodhan"
@@ -978,6 +1050,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Aandhii (Sagar Agadi)",
     "artist": "Bartika Eam Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2024,
     "aliases": [
       "aandhii sagar agadi",
@@ -993,6 +1066,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Samaya",
     "artist": "Monkey Temple",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2019,
     "aliases": [
       "samaya"
@@ -1006,6 +1080,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Bistarai",
     "artist": "Rohit John Chettri",
     "genre": "Indie & Acoustic",
+    "difficulty": "easy",
     "releaseYear": 2015,
     "aliases": [
       "bistarai"
@@ -1019,6 +1094,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sapana Ko Mayalu",
     "artist": "The Elements",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2019,
     "aliases": [
       "sapana ko mayalu",
@@ -1033,6 +1109,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Namana Laaja",
     "artist": "Prem Dhoj Pradhan",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2010,
     "aliases": [
       "namana laaja",
@@ -1047,6 +1124,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Euta Chhithi",
     "artist": "The Axe",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2005,
     "aliases": [
       "euta chhithi",
@@ -1061,6 +1139,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Khaseka Tara",
     "artist": "Albatross",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2005,
     "aliases": [
       "khaseka tara",
@@ -1075,6 +1154,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Gainey Dajai",
     "artist": "Trishna Gurung",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2016,
     "aliases": [
       "gainey dajai",
@@ -1089,6 +1169,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Nyano Ghar",
     "artist": "Arthur Gunn",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2018,
     "aliases": [
       "nyano ghar",
@@ -1103,6 +1184,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Dil Basyo",
     "artist": "Raju Lama",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2009,
     "aliases": [
       "dil basyo",
@@ -1117,6 +1199,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Basa Sundari....",
     "artist": "Deepu Gurung",
     "genre": "Pop & Evergreen",
+    "difficulty": "hard",
     "releaseYear": 2021,
     "aliases": [
       "basa sundari",
@@ -1132,6 +1215,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Halla Chalecha",
     "artist": "Raju Lama",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2009,
     "aliases": [
       "halla chalecha",
@@ -1146,6 +1230,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kati Baschau Pardeshamai",
     "artist": "Trishna Gurung",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2019,
     "aliases": [
       "kati baschau pardeshamai",
@@ -1160,6 +1245,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Chiya Barima",
     "artist": "The Axe Band",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2009,
     "aliases": [
       "chiya barima",
@@ -1174,6 +1260,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Nachahe Ko Hoina",
     "artist": "The Edge Band",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2020,
     "aliases": [
       "nachahe ko hoina",
@@ -1188,6 +1275,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Malai Nasodha",
     "artist": "Narayan Gopal",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2001,
     "aliases": [
       "malai nasodha",
@@ -1202,6 +1290,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ma Ko Hoon?",
     "artist": "1974 AD",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2020,
     "aliases": [
       "ma ko hoon",
@@ -1217,6 +1306,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ranga",
     "artist": "Rockheads",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2021,
     "aliases": [
       "ranga"
@@ -1230,6 +1320,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Maryo Ni Maryo",
     "artist": "Cobweb",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2018,
     "aliases": [
       "maryo ni maryo",
@@ -1244,6 +1335,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Tutnu Thiyo Tutyo Mutu",
     "artist": "Sudip Giri",
     "genre": "Pop & Evergreen",
+    "difficulty": "hard",
     "releaseYear": 2007,
     "aliases": [
       "tutnu thiyo tutyo mutu",
@@ -1258,6 +1350,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Para Laijau Phoolharu",
     "artist": "Prem Dhoj Pradhan",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2008,
     "aliases": [
       "para laijau phoolharu",
@@ -1272,6 +1365,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ma Mare Pani",
     "artist": "Swar",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2025,
     "aliases": [
       "ma mare pani",
@@ -1286,6 +1380,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Mero Prem",
     "artist": "AXIX",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2023,
     "aliases": [
       "mero prem",
@@ -1300,6 +1395,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ekantama",
     "artist": "Mantra Band",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 1981,
     "aliases": [
       "ekantama"
@@ -1313,6 +1409,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Baimaani",
     "artist": "Sabin Rai",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2023,
     "aliases": [
       "baimaani"
@@ -1326,6 +1423,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Ali Alikati Pida Hudani",
     "artist": "Nabin K Bhattarai",
     "genre": "Pop & Evergreen",
+    "difficulty": "hard",
     "releaseYear": 2019,
     "aliases": [
       "ali alikati pida hudani",
@@ -1340,6 +1438,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Timi Bhane",
     "artist": "Albatross",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2005,
     "aliases": [
       "timi bhane",
@@ -1354,6 +1453,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Pohar Saal Khushi Fatda",
     "artist": "Aruna Lama",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 1993,
     "aliases": [
       "pohar saal khushi fatda",
@@ -1368,6 +1468,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Mercedes Benz",
     "artist": "Cobweb",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2015,
     "aliases": [
       "mercedes benz",
@@ -1382,6 +1483,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Engine Gadima",
     "artist": "Anil Singh",
     "genre": "Pop & Evergreen",
+    "difficulty": "easy",
     "releaseYear": 2004,
     "aliases": [
       "engine gadima",
@@ -1396,6 +1498,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Sayad Timi Nai Hau",
     "artist": "Nabin K Bhattarai",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2002,
     "aliases": [
       "sayad timi nai hau",
@@ -1410,6 +1513,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Chihan Ki Pari",
     "artist": "Shirish Khadka",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2009,
     "aliases": [
       "chihan ki pari",
@@ -1424,6 +1528,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Dhairya",
     "artist": "Sajjan Raj Vaidya",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2022,
     "aliases": [
       "dhairya"
@@ -1437,6 +1542,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "A Mai Re",
     "artist": "Kuma Sagar",
     "genre": "Indie & Acoustic",
+    "difficulty": "medium",
     "releaseYear": 2023,
     "aliases": [
       "a mai re",
@@ -1451,6 +1557,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kaalpanik / Maayajastai",
     "artist": "Bartika Eam Rai",
     "genre": "Indie & Acoustic",
+    "difficulty": "hard",
     "releaseYear": 2019,
     "aliases": [
       "kaalpanik maayajastai",
@@ -1466,6 +1573,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Kaha Hola Ghar",
     "artist": "Karma Band",
     "genre": "Rock & Folk",
+    "difficulty": "easy",
     "releaseYear": 2011,
     "aliases": [
       "kaha hola ghar",
@@ -1480,6 +1588,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Aakhama Timilai",
     "artist": "Nabin K Bhattarai",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2005,
     "aliases": [
       "aakhama timilai",
@@ -1494,6 +1603,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Yati Chokho Yati Mitho",
     "artist": "Narayan Gopal",
     "genre": "Pop & Evergreen",
+    "difficulty": "medium",
     "releaseYear": 2001,
     "aliases": [
       "yati chokho yati mitho",
@@ -1508,6 +1618,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Samarpan",
     "artist": "Sabin Rai",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2019,
     "aliases": [
       "samarpan"
@@ -1521,6 +1632,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Timi Aaja Bholi",
     "artist": "Sudip Giri",
     "genre": "Pop & Evergreen",
+    "difficulty": "hard",
     "releaseYear": 2007,
     "aliases": [
       "timi aaja bholi",
@@ -1535,6 +1647,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Jaba Timi Aayeu",
     "artist": "Sabin Rai",
     "genre": "Rock & Folk",
+    "difficulty": "hard",
     "releaseYear": 2019,
     "aliases": [
       "jaba timi aayeu",
@@ -1549,6 +1662,7 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "title": "Hajar Janma",
     "artist": "Rockheads",
     "genre": "Rock & Folk",
+    "difficulty": "medium",
     "releaseYear": 2023,
     "aliases": [
       "hajar janma",
@@ -1557,5 +1671,1370 @@ export const NEPALI_CATALOG_SEED: NepaliSong[] = [
     "searchQuery": "Hajar Janma Rockheads",
     "itunesTrackId": "1691781394",
     "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/fb/7a/ed/fb7aedec-6823-8ad9-e45e-b251ee5414a5/198025443671.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-115",
+    "title": "Hami Yestai Ta Ho Ni Bro!",
+    "artist": "VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
+    "releaseYear": 2025,
+    "aliases": [
+      "hami yestai ta ho ni bro",
+      "hami yestai"
+    ],
+    "searchQuery": "Hami Yestai Ta Ho Ni Bro! VTEN",
+    "itunesTrackId": "1803561171",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/78/c8/e4/78c8e4d2-315a-b11c-d954-a03db0bfed21/Jobf630476c-680c-41ee-ba0e-8da96f874d7f-188453569-PreviewImage_preview_image_10000_video_sdr-Time1742553055277.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-116",
+    "title": "Churot",
+    "artist": "VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
+    "releaseYear": 2017,
+    "aliases": [
+      "churot",
+      "churot vten"
+    ],
+    "searchQuery": "Churot VTEN",
+    "itunesTrackId": "1653636426",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/0b/72/2c/0b722cfa-93ca-611c-e673-6a59a205d648/1bef92c6-14d4-42f3-95cd-86fa3c770a83.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-117",
+    "title": "Laure Ko Fashion",
+    "artist": "VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
+    "releaseYear": 2017,
+    "aliases": [
+      "laure ko fashion"
+    ],
+    "searchQuery": "Laure Ko Fashion VTEN",
+    "itunesTrackId": "1641766989",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a5/74/bb/a574bba5-9383-d39c-c9a4-972901090677/709401295724_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-118",
+    "title": "Superraga",
+    "artist": "Laure",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "easy",
+    "releaseYear": 2017,
+    "aliases": [
+      "superraga",
+      "superraga laure",
+      "super raga"
+    ],
+    "searchQuery": "Superraga Laure",
+    "itunesTrackId": "1883844502",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/43/3f/eb433fed-148a-cad0-1489-16b7bf98c955/720665591537_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-119",
+    "title": "Sapana",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2017,
+    "aliases": [
+      "sapana",
+      "sapana yama buddha"
+    ],
+    "searchQuery": "Sapana Yama Buddha",
+    "itunesTrackId": "1735636074",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/68/ed/22/68ed22f4-7d1c-7a09-9465-13547eef746c/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-120",
+    "title": "Aam Nepali Buwa",
+    "artist": "Balen",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "aam nepali buwa"
+    ],
+    "searchQuery": "Aam Nepali Buwa Balen",
+    "itunesTrackId": "1465843564",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/61/22/19/61221934-bc7b-1abc-40f1-12c57fd1eac7/0123456780125.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-121",
+    "title": "Nepal Haaseko",
+    "artist": "Balen",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "nepal haaseko",
+      "nepal haseko"
+    ],
+    "searchQuery": "Nepal Haaseko Balen",
+    "itunesTrackId": "1465843566",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/61/22/19/61221934-bc7b-1abc-40f1-12c57fd1eac7/0123456780125.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-122",
+    "title": "Simsime Pani",
+    "artist": "VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2018,
+    "aliases": [
+      "simsime pani",
+      "simsime pani vten"
+    ],
+    "searchQuery": "Simsime Pani VTEN",
+    "itunesTrackId": "1689281126",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d7/7a/c5/d77ac551-f665-d652-372f-26efef9b9aba/77ce6d30-8c8d-47d3-8199-268ececf7292.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-123",
+    "title": "Kaalo 2.0",
+    "artist": "Uniq Poet",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2020,
+    "aliases": [
+      "kaalo 2 0",
+      "kaalo",
+      "kalo 2.0"
+    ],
+    "searchQuery": "Kaalo 2.0 Uniq Poet",
+    "itunesTrackId": "1496813805",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/b9/89/b0/b989b00b-a6f5-a71b-73d4-fd1f95f23bbe/5059505955518_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-124",
+    "title": "Gorkhali Toph",
+    "artist": "Balen, Mc Flo & Uniq Poet",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "gorkhali toph"
+    ],
+    "searchQuery": "Gorkhali Toph Balen, Mc Flo & Uniq Poet",
+    "itunesTrackId": "1473894092",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/2d/67/3a/2d673aa4-3dfd-86a0-5ea8-20c8eb2c5751/012345697807.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-125",
+    "title": "Bagaicha",
+    "artist": "Kta Haru",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2020,
+    "aliases": [
+      "bagaicha",
+      "bagaicha kta haru"
+    ],
+    "searchQuery": "Bagaicha Kta Haru",
+    "itunesTrackId": "1530365062",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/92/d7/be/92d7bec8-c827-a2e3-a89c-8f69d8cbf8ce/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-126",
+    "title": "Pokhara Ma",
+    "artist": "Laure & Jamesy",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2026,
+    "aliases": [
+      "pokhara ma",
+      "pokhara ma laure"
+    ],
+    "searchQuery": "Pokhara Ma Laure & Jamesy",
+    "itunesTrackId": "1870883882",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/5c/a8/e85ca859-06f2-b609-a810-e52004f37518/7300348213128.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-127",
+    "title": "Babal",
+    "artist": "Nawaj Ansari, OMG SPARK & Sisan Baniya",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2025,
+    "aliases": [
+      "babal",
+      "babal nawaj"
+    ],
+    "searchQuery": "Babal Nawaj Ansari, OMG SPARK & Sisan Baniya",
+    "itunesTrackId": "1808975933",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/47/b0/7c/47b07cbd-ee11-6941-2080-4b023d2c1c74/8721215177654.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-128",
+    "title": "Boomerang",
+    "artist": "YABI The G.O.A.T",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2025,
+    "aliases": [
+      "boomerang",
+      "boomerang yabi"
+    ],
+    "searchQuery": "Boomerang YABI The G.O.A.T",
+    "itunesTrackId": "1863841723",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/cf/b7/becfb759-64d8-3619-9e6d-31b18b61ee68/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-129",
+    "title": "Chup Laag",
+    "artist": "Laure & Uniq Poet",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2017,
+    "aliases": [
+      "chup laag",
+      "chup lag"
+    ],
+    "searchQuery": "Chup Laag Laure & Uniq Poet",
+    "itunesTrackId": "1883843208",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/a5/3b/b6a53b4d-a279-148a-2dea-f77641f1af35/720665591551_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-130",
+    "title": "Allarey Thita",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2017,
+    "aliases": [
+      "allarey thita",
+      "alare thita"
+    ],
+    "searchQuery": "Allarey Thita Yama Buddha",
+    "itunesTrackId": "1735636075",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/68/ed/22/68ed22f4-7d1c-7a09-9465-13547eef746c/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-131",
+    "title": "Yodda",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2017,
+    "aliases": [
+      "yodda",
+      "yoddha"
+    ],
+    "searchQuery": "Yodda Yama Buddha",
+    "itunesTrackId": "1735636076",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/68/ed/22/68ed22f4-7d1c-7a09-9465-13547eef746c/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-132",
+    "title": "Ktm Grime",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2012,
+    "aliases": [
+      "ktm grime"
+    ],
+    "searchQuery": "Ktm Grime Yama Buddha",
+    "itunesTrackId": "1289963727",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/0d/a0/af/0da0af52-9e21-20da-a845-ac4524f12fa1/887158161582.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-133",
+    "title": "Pagalpan",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2012,
+    "aliases": [
+      "pagalpan"
+    ],
+    "searchQuery": "Pagalpan Yama Buddha",
+    "itunesTrackId": "1289963720",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/0d/a0/af/0da0af52-9e21-20da-a845-ac4524f12fa1/887158161582.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-134",
+    "title": "Jutta Maa",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2012,
+    "aliases": [
+      "jutta maa",
+      "jutta ma",
+      "juta ma"
+    ],
+    "searchQuery": "Jutta Maa Yama Buddha",
+    "itunesTrackId": "1289963721",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/0d/a0/af/0da0af52-9e21-20da-a845-ac4524f12fa1/887158161582.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-135",
+    "title": "PAARAA",
+    "artist": "VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2020,
+    "aliases": [
+      "paaraa",
+      "para vten"
+    ],
+    "searchQuery": "PAARAA VTEN",
+    "itunesTrackId": "1662283099",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/c4/71/1c/c4711cae-3645-c3e1-8f1e-934024eeb181/1b09087a-ad8e-46c1-ac54-fbccf382ca98.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-136",
+    "title": "Galli Sadak",
+    "artist": "VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2021,
+    "aliases": [
+      "galli sadak",
+      "gali sadak"
+    ],
+    "searchQuery": "Galli Sadak VTEN",
+    "itunesTrackId": "1662282889",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/81/59/d1/8159d113-23fa-7763-3e9d-2451f458947f/1e95086c-dd61-4358-b48a-e0fad81f62ac.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-137",
+    "title": "Gorkha Rifle",
+    "artist": "Balen",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2019,
+    "aliases": [
+      "gorkha rifle"
+    ],
+    "searchQuery": "Gorkha Rifle Balen",
+    "itunesTrackId": "1465843567",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/61/22/19/61221934-bc7b-1abc-40f1-12c57fd1eac7/0123456780125.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-138",
+    "title": "Guru",
+    "artist": "Uniq Poet",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2017,
+    "aliases": [
+      "guru",
+      "guru uniq poet"
+    ],
+    "searchQuery": "Guru Uniq Poet",
+    "itunesTrackId": "1666718047",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/d4/ae/d7/d4aed75f-e436-9d65-4f7b-e8e61ee701e7/773273ee-7192-4921-b461-9a748e344fef.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-139",
+    "title": "Mero Desh Birami",
+    "artist": "Uniq Poet",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2020,
+    "aliases": [
+      "mero desh birami"
+    ],
+    "searchQuery": "Mero Desh Birami Uniq Poet",
+    "itunesTrackId": "1545238890",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ff/48/12/ff481287-55b3-bada-ba79-836d66d83df9/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-140",
+    "title": "Vagwan",
+    "artist": "YABI The G.O.A.T",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2022,
+    "aliases": [
+      "vagwan",
+      "bhagwan"
+    ],
+    "searchQuery": "Vagwan YABI The G.O.A.T",
+    "itunesTrackId": "1621924739",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/dc/3c/66/dc3c66c7-49a2-169d-2239-280033d36e50/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-141",
+    "title": "Aag Laagi",
+    "artist": "Girish Khatiwada",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2022,
+    "aliases": [
+      "aag laagi",
+      "aag lagi"
+    ],
+    "searchQuery": "Aag Laagi Girish Khatiwada",
+    "itunesTrackId": "6825042873",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/70/88/b2/7088b219-e9ba-ba1d-67f8-ca2b87b1478f/859749171041_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-142",
+    "title": "Kasto Chha Timilai",
+    "artist": "TUKI MUSIC",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2023,
+    "aliases": [
+      "kasto chha timilai",
+      "kasto cha timilai"
+    ],
+    "searchQuery": "Kasto Chha Timilai TUKI MUSIC",
+    "itunesTrackId": "6831360693",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9b/b4/8c/9bb48cf6-1195-c3a3-b207-831159d45d89/1643353.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-143",
+    "title": "Antya Ko Suruwat",
+    "artist": "Yama Buddha",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "hard",
+    "releaseYear": 2012,
+    "aliases": [
+      "antya ko suruwat"
+    ],
+    "searchQuery": "Antya Ko Suruwat Yama Buddha",
+    "itunesTrackId": "1289963717",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/0d/a0/af/0da0af52-9e21-20da-a845-ac4524f12fa1/887158161582.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-144",
+    "title": "La La La La (Remix)",
+    "artist": "Bluesss, SACAR & VTEN",
+    "genre": "Hip-Hop & Rap",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "la la la la",
+      "la la la sacar"
+    ],
+    "searchQuery": "La La La La (Remix) Bluesss, SACAR & VTEN",
+    "itunesTrackId": "1687795423",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b4/20/46/b420462c-db73-ea45-e19f-e17b3172247c/dc92c159-7bf0-4092-955b-ac47209fe020.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-145",
+    "title": "Saili",
+    "artist": "Hemanta Rana & Kali Prasad Baskota",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2017,
+    "aliases": [
+      "saili",
+      "sayli"
+    ],
+    "searchQuery": "Saili Hemanta Rana & Kali Prasad Baskota",
+    "itunesTrackId": "1862534853",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/25/13/342513d4-8b51-7e70-ddf4-b7ab9054eca3/b9bf4bc3-bd56-4d16-8f86-233d9fb35f63.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-146",
+    "title": "Nira Jaile Risaune",
+    "artist": "Kali Prasad Baskota",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2022,
+    "aliases": [
+      "nira jaile risaune",
+      "nira"
+    ],
+    "searchQuery": "Nira Jaile Risaune Kali Prasad Baskota",
+    "itunesTrackId": "1827939721",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4c/a4/ca/4ca4ca7c-faaf-048e-96ee-4122ad192813/199538336078.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-147",
+    "title": "Jaalma",
+    "artist": "Kali Prasad Baskota & Someya Baraili",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2016,
+    "aliases": [
+      "jaalma",
+      "jalma"
+    ],
+    "searchQuery": "Jaalma Kali Prasad Baskota & Someya Baraili",
+    "itunesTrackId": "1678090679",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bc/8f/c7/bc8fc750-f60e-2638-9684-54c38c3fab5d/197188425791.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-148",
+    "title": "Galbandi",
+    "artist": "Prakash Saput & Shanti Shree Pariyar",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2019,
+    "aliases": [
+      "galbandi"
+    ],
+    "searchQuery": "Galbandi Prakash Saput & Shanti Shree Pariyar",
+    "itunesTrackId": "1708555888",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/bf/3a/83/bf3a8305-7b20-b413-0515-7261dc53e843/bd154d17-23cd-49b0-be6b-89c37b82f31b.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-149",
+    "title": "Risaune Bhaye",
+    "artist": "Sushant KC",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2022,
+    "aliases": [
+      "risaune bhaye",
+      "risaune vaye"
+    ],
+    "searchQuery": "Risaune Bhaye Sushant KC",
+    "itunesTrackId": "1639303698",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/6b/8f/3d/6b8f3dfc-9a12-674e-ee23-0b34eb5a95b7/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-150",
+    "title": "Gulabi",
+    "artist": "Sushant KC",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2019,
+    "aliases": [
+      "gulabi"
+    ],
+    "searchQuery": "Gulabi Sushant KC",
+    "itunesTrackId": "1488246749",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/86/17/d8/8617d80b-d6fc-6afc-d307-7dd17543edac/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-151",
+    "title": "Mero Euta Saathi Chha",
+    "artist": "Sugam Pokharel",
+    "genre": "Pop & Evergreen",
+    "difficulty": "easy",
+    "releaseYear": 2025,
+    "aliases": [
+      "mero euta saathi chha",
+      "mero euta sathi chha",
+      "mero euta saathi cha"
+    ],
+    "searchQuery": "Mero Euta Saathi Chha Sugam Pokharel",
+    "itunesTrackId": "6836293016",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b6/8a/8d/b68a8d2e-5c2e-ec21-6cb3-137a38fab3fa/7316481496434_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-152",
+    "title": "Thamel Bazar",
+    "artist": "Kali Prasad Baskota & Meena Niraula",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2022,
+    "aliases": [
+      "thamel bazar"
+    ],
+    "searchQuery": "Thamel Bazar Kali Prasad Baskota & Meena Niraula",
+    "itunesTrackId": "1785408399",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/61/c8/ae61c83a-b827-6cb6-03a9-44db43fdc17a/1708.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-153",
+    "title": "Bola Maya",
+    "artist": "Prakash Saput, Narayan Rayamajhi & Shanti Shree Pariyar",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2018,
+    "aliases": [
+      "bola maya"
+    ],
+    "searchQuery": "Bola Maya Prakash Saput, Narayan Rayamajhi & Shanti Shree Pariyar",
+    "itunesTrackId": "1708455844",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e2/0b/e5/e20be53a-95cf-bada-2227-6ffae9c5647d/31a40353-802e-4eb5-906f-8ff79b2d3d85.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-154",
+    "title": "Pir",
+    "artist": "Prakash Saput & Samjhana Bhandari",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2022,
+    "aliases": [
+      "pir",
+      "pir prakash saput"
+    ],
+    "searchQuery": "Pir Prakash Saput & Samjhana Bhandari",
+    "itunesTrackId": "1708455612",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f4/a9/85/f4a98572-7092-3b1d-f616-1dd23eb23c5d/b44e16af-0491-45a2-af86-616d6f5ab088.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-155",
+    "title": "Sakambari",
+    "artist": "Prakash Saput",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2023,
+    "aliases": [
+      "sakambari"
+    ],
+    "searchQuery": "Sakambari Prakash Saput",
+    "itunesTrackId": "1681579121",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/51/3c/9f/513c9fa6-82ce-17b4-3e2a-62e27e1f4d6e/cd81670c-bcd5-4486-bfa4-7334bd5f82a2.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-156",
+    "title": "Sathi",
+    "artist": "Sushant KC",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "sathi",
+      "sathi sushant kc"
+    ],
+    "searchQuery": "Sathi Sushant KC",
+    "itunesTrackId": "1488251568",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/f8/a7/31/f8a731e9-0ea2-aae3-7a91-a920dba363a9/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-157",
+    "title": "Parkha Na",
+    "artist": "Sushant KC",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2024,
+    "aliases": [
+      "parkha na"
+    ],
+    "searchQuery": "Parkha Na Sushant KC",
+    "itunesTrackId": "1729123866",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/b9/54/46/b954467b-966b-ea91-2610-8ffde55fbab8/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-158",
+    "title": "Pheri Tyo Din",
+    "artist": "Sugam Pokharel",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 2000,
+    "aliases": [
+      "pheri tyo din",
+      "feri tyo din"
+    ],
+    "searchQuery": "Pheri Tyo Din Sugam Pokharel",
+    "itunesTrackId": "1508890087",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/f8/c8/c8/f8c8c870-4db9-17da-45a9-dd7d33e66ef2/195079092282.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-159",
+    "title": "Mohani Lagla Hai",
+    "artist": "Narayan Gopal & Asha Bhosle",
+    "genre": "Pop & Evergreen",
+    "difficulty": "medium",
+    "releaseYear": 1996,
+    "aliases": [
+      "mohani lagla hai"
+    ],
+    "searchQuery": "Mohani Lagla Hai Narayan Gopal & Asha Bhosle",
+    "itunesTrackId": "1694440549",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0b/99/4f/0b994f45-6331-cade-c0bb-c58748ccb2f9/39886.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-160",
+    "title": "Jhyal Bata",
+    "artist": "Sushant KC",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2023,
+    "aliases": [
+      "jhyal bata"
+    ],
+    "searchQuery": "Jhyal Bata Sushant KC",
+    "itunesTrackId": "1719573334",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/ca/9c/5c/ca9c5c8d-22c3-772c-f1c9-f16c416b0365/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-161",
+    "title": "Kheladi",
+    "artist": "Sushant KC & Utsav",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2021,
+    "aliases": [
+      "kheladi"
+    ],
+    "searchQuery": "Kheladi Sushant KC & Utsav",
+    "itunesTrackId": "1639490620",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/2a/2c/be/2a2cbe32-fc8a-0d7e-ac04-34d135a39a7e/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-162",
+    "title": "Jaha Chhan Buddha Kaa Aankha",
+    "artist": "Bhakta Raj Acharya",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2022,
+    "aliases": [
+      "jaha chhan buddha kaa aankha",
+      "jaha chhan buddha ka aankha",
+      "jaha chan buddha"
+    ],
+    "searchQuery": "Jaha Chhan Buddha Kaa Aankha Bhakta Raj Acharya",
+    "itunesTrackId": "1636976633",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5c/09/64/5c096414-1663-2631-b657-60159628d9d7/198004042925.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-163",
+    "title": "Ukali Oraliharuma",
+    "artist": "Tara Devi",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1999,
+    "aliases": [
+      "ukali oraliharuma",
+      "ukali orali haruma"
+    ],
+    "searchQuery": "Ukali Oraliharuma Tara Devi",
+    "itunesTrackId": "1723146792",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/df/e5/5f/dfe55fac-ed70-9231-26f9-a6408002fa3f/44972.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-164",
+    "title": "Soche Jasto Hunna Jeevan",
+    "artist": "Tara Devi",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1999,
+    "aliases": [
+      "soche jasto hunna jeevan"
+    ],
+    "searchQuery": "Soche Jasto Hunna Jeevan Tara Devi",
+    "itunesTrackId": "1723146784",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/df/e5/5f/dfe55fac-ed70-9231-26f9-a6408002fa3f/44972.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-165",
+    "title": "Eaklai Basda",
+    "artist": "Aruna Lama",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1993,
+    "aliases": [
+      "eaklai basda",
+      "eklai basda"
+    ],
+    "searchQuery": "Eaklai Basda Aruna Lama",
+    "itunesTrackId": "1694867166",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/02/5a/bd/025abd1e-0d3b-1bc2-7fc6-3307086333f9/39861.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-166",
+    "title": "Yo Mutulai Kasari",
+    "artist": "Narayan Gopal",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 1994,
+    "aliases": [
+      "yo mutulai kasari"
+    ],
+    "searchQuery": "Yo Mutulai Kasari Narayan Gopal",
+    "itunesTrackId": "1694440760",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0b/99/4f/0b994f45-6331-cade-c0bb-c58748ccb2f9/39886.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-167",
+    "title": "Sayau Juni",
+    "artist": "Indira Joshi",
+    "genre": "Pop & Evergreen",
+    "difficulty": "hard",
+    "releaseYear": 2006,
+    "aliases": [
+      "sayau juni"
+    ],
+    "searchQuery": "Sayau Juni Indira Joshi",
+    "itunesTrackId": "1662151031",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/45/cf/89/45cf89dc-4490-71c2-6d9e-e1c7082950c9/24456.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-168",
+    "title": "Mooskaan",
+    "artist": "Sajjan Raj Vaidya",
+    "genre": "Indie & Acoustic",
+    "difficulty": "easy",
+    "releaseYear": 2018,
+    "aliases": [
+      "mooskaan",
+      "muskaan"
+    ],
+    "searchQuery": "Mooskaan Sajjan Raj Vaidya",
+    "itunesTrackId": "1380249319",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/5a/bd/32/5abd32a1-f82d-ec79-cb40-fed22c823c11/44242.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-169",
+    "title": "Khushi (Timro Laagi)",
+    "artist": "Bartika Eam Rai",
+    "genre": "Indie & Acoustic",
+    "difficulty": "easy",
+    "releaseYear": 2016,
+    "aliases": [
+      "khushi",
+      "khushi timro lagi"
+    ],
+    "searchQuery": "Khushi (Timro Laagi) Bartika Eam Rai",
+    "itunesTrackId": "1138523353",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b1/b2/57/b1b257bc-f262-e179-a79b-b8d607337cff/PG4p4.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-170",
+    "title": "Bhanai",
+    "artist": "Tribal Rain",
+    "genre": "Indie & Acoustic",
+    "difficulty": "easy",
+    "releaseYear": 2017,
+    "aliases": [
+      "bhanai",
+      "vanai"
+    ],
+    "searchQuery": "Bhanai Tribal Rain",
+    "itunesTrackId": "6817980326",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/8b/92/fd8b92f9-9185-8df6-0d51-57fa23899d86/5064149689811_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-171",
+    "title": "Flirty Maya",
+    "artist": "Neetesh Jung Kunwar",
+    "genre": "Indie & Acoustic",
+    "difficulty": "easy",
+    "releaseYear": 2019,
+    "aliases": [
+      "flirty maya"
+    ],
+    "searchQuery": "Flirty Maya Neetesh Jung Kunwar",
+    "itunesTrackId": "1486050245",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d6/da/24/d6da241e-00db-434f-5d94-fdfd0822b583/0885014316565.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-172",
+    "title": "Parkhaai",
+    "artist": "Sajjan Raj Vaidya",
+    "genre": "Indie & Acoustic",
+    "difficulty": "easy",
+    "releaseYear": 2021,
+    "aliases": [
+      "parkhaai",
+      "parkhai"
+    ],
+    "searchQuery": "Parkhaai Sajjan Raj Vaidya",
+    "itunesTrackId": "1575361482",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/90/16/15/9016157b-2b75-caf4-c2cf-af467a788fae/88415.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-173",
+    "title": "Lukaamaari",
+    "artist": "Sajjan Raj Vaidya",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2021,
+    "aliases": [
+      "lukaamaari",
+      "lukamari"
+    ],
+    "searchQuery": "Lukaamaari Sajjan Raj Vaidya",
+    "itunesTrackId": "1547861710",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/17/3a/96/173a964e-7f98-c3fd-1a66-e0ccbcee8274/81366.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-174",
+    "title": "Ekadeshma",
+    "artist": "Sajjan Raj Vaidya",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2025,
+    "aliases": [
+      "ekadeshma"
+    ],
+    "searchQuery": "Ekadeshma Sajjan Raj Vaidya",
+    "itunesTrackId": "1794811304",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/02/c4/65/02c4655a-c0f2-a9a2-ed81-21dd8dc2cb38/162183.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-175",
+    "title": "Nau Lakhey Tara",
+    "artist": "Bipul Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2016,
+    "aliases": [
+      "nau lakhey tara",
+      "nau lakhe tara"
+    ],
+    "searchQuery": "Nau Lakhey Tara Bipul Chettri",
+    "itunesTrackId": "1710446928",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d3/a9/53/d3a95375-eaa9-2439-230f-f1bccc2deb87/197189892202.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-176",
+    "title": "Siriri",
+    "artist": "Bipul Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2016,
+    "aliases": [
+      "siriri"
+    ],
+    "searchQuery": "Siriri Bipul Chettri",
+    "itunesTrackId": "1710446418",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/d3/a9/53/d3a95375-eaa9-2439-230f-f1bccc2deb87/197189892202.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-177",
+    "title": "Kunai Din (The Coffee Song)",
+    "artist": "Swoopna Suman",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2020,
+    "aliases": [
+      "kunai din",
+      "the coffee song"
+    ],
+    "searchQuery": "Kunai Din (The Coffee Song) Swoopna Suman",
+    "itunesTrackId": "6815718218",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/33/59/0e/33590e5c-41a2-f12d-237f-0cb3912e9938/859738192903.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-178",
+    "title": "Chaar Dewar",
+    "artist": "Samir Shrestha",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2021,
+    "aliases": [
+      "chaar dewar",
+      "char dewar"
+    ],
+    "searchQuery": "Chaar Dewar Samir Shrestha",
+    "itunesTrackId": "1584301737",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fa/06/98/fa06985f-b62c-5839-d6f6-ea9d1766e468/859750125460_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-179",
+    "title": "Sparsha Sangeet",
+    "artist": "Purna Rai",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2024,
+    "aliases": [
+      "sparsha sangeet"
+    ],
+    "searchQuery": "Sparsha Sangeet Purna Rai",
+    "itunesTrackId": "1821905534",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/e8/40/f4e840fa-6716-c693-5800-2414c528ff44/198670215579.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-180",
+    "title": "Hamro Nepalma",
+    "artist": "Neetesh Jung Kunwar",
+    "genre": "Indie & Acoustic",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "hamro nepalma",
+      "hamro nepal ma"
+    ],
+    "searchQuery": "Hamro Nepalma Neetesh Jung Kunwar",
+    "itunesTrackId": "1486050607",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d6/da/24/d6da241e-00db-434f-5d94-fdfd0822b583/0885014316565.png/300x300bb.jpg"
+  },
+  {
+    "id": "np-181",
+    "title": "Gahiro Gahiro",
+    "artist": "Bipul Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2018,
+    "aliases": [
+      "gahiro gahiro"
+    ],
+    "searchQuery": "Gahiro Gahiro Bipul Chettri",
+    "itunesTrackId": "1710445526",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5e/ea/1e/5eea1e33-87b7-a143-df1a-cd722f70b359/197189890963.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-182",
+    "title": "Aashish",
+    "artist": "Bipul Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2019,
+    "aliases": [
+      "aashish",
+      "ashish"
+    ],
+    "searchQuery": "Aashish Bipul Chettri",
+    "itunesTrackId": "1710444790",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/46/11/37/461137c2-a9ec-e6aa-0cc5-9616f329c0ef/197189891045.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-183",
+    "title": "Ma Timro",
+    "artist": "Swoopna Suman",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2022,
+    "aliases": [
+      "ma timro"
+    ],
+    "searchQuery": "Ma Timro Swoopna Suman",
+    "itunesTrackId": "1661326393",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c2/41/b8/c241b878-3236-06ac-194f-03032fb4c989/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-184",
+    "title": "Ghar (Yaadharu)",
+    "artist": "Bartika Eam Rai",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2018,
+    "aliases": [
+      "ghar",
+      "yaadharu"
+    ],
+    "searchQuery": "Ghar (Yaadharu) Bartika Eam Rai",
+    "itunesTrackId": "1395415425",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/14/d0/d2/14d0d290-3599-983c-9ebb-12b59fd13e6a/4e611951-dbd9-444f-9cb5-a334d84db318.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-185",
+    "title": "Roka Yo Samay",
+    "artist": "Tribal Rain",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2017,
+    "aliases": [
+      "roka yo samay"
+    ],
+    "searchQuery": "Roka Yo Samay Tribal Rain",
+    "itunesTrackId": "6817980319",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/8b/92/fd8b92f9-9185-8df6-0d51-57fa23899d86/5064149689811_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-186",
+    "title": "Narisawna",
+    "artist": "Tribal Rain",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2017,
+    "aliases": [
+      "narisawna",
+      "narisauna"
+    ],
+    "searchQuery": "Narisawna Tribal Rain",
+    "itunesTrackId": "6817980310",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/8b/92/fd8b92f9-9185-8df6-0d51-57fa23899d86/5064149689811_cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-187",
+    "title": "Timi Nai",
+    "artist": "Rohit John Chettri",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2015,
+    "aliases": [
+      "timi nai",
+      "timi nai rohit"
+    ],
+    "searchQuery": "Timi Nai Rohit John Chettri",
+    "itunesTrackId": "1062312017",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/97/1d/dc/971ddce1-94d4-90d7-cacf-6eb89416d36a/889211938490.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-188",
+    "title": "Behuli",
+    "artist": "Sajjan Raj Vaidya",
+    "genre": "Indie & Acoustic",
+    "difficulty": "hard",
+    "releaseYear": 2025,
+    "aliases": [
+      "behuli"
+    ],
+    "searchQuery": "Behuli Sajjan Raj Vaidya",
+    "itunesTrackId": "1825159453",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/cb/2c/5dcb2c6d-8234-2e00-710a-a7079dff4930/174764.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-189",
+    "title": "Jomsome Bazarma",
+    "artist": "Nepathya",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 1997,
+    "aliases": [
+      "jomsome bazarma",
+      "jomsome bajar ma",
+      "jomsom bazar ma"
+    ],
+    "searchQuery": "Jomsome Bazarma Nepathya",
+    "itunesTrackId": "1694446071",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/01/9e/88/019e88d1-ab86-a611-d91d-bf2f4dbb3888/39890.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-190",
+    "title": "Tagaro ma Rumal Rakhi",
+    "artist": "Kandara",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 2008,
+    "aliases": [
+      "tagaro ma rumal rakhi",
+      "tagaro ma rumal"
+    ],
+    "searchQuery": "Tagaro ma Rumal Rakhi Kandara",
+    "itunesTrackId": "6799620482",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/0b/9c/1a0b9c51-2f26-719d-2e7f-f1b5cd659b21/3f71f799-3bea-4067-8e57-080160b7fc67.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-191",
+    "title": "Hukka Mero",
+    "artist": "Karma Band",
+    "genre": "Rock & Folk",
+    "difficulty": "easy",
+    "releaseYear": 2011,
+    "aliases": [
+      "hukka mero"
+    ],
+    "searchQuery": "Hukka Mero Karma Band",
+    "itunesTrackId": "1511027647",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/73/55/f1/7355f115-c40c-7801-f255-980f99391f13/195079395178.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-192",
+    "title": "Sirfula Siraima",
+    "artist": "Nepathya",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2017,
+    "aliases": [
+      "sirfula siraima",
+      "sirfula"
+    ],
+    "searchQuery": "Sirfula Siraima Nepathya",
+    "itunesTrackId": "1278667438",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/c9/19/c7/c919c74d-9ed8-109a-18d5-1172f5b3a122/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-193",
+    "title": "Chhudaina Timro Mayale",
+    "artist": "1974 AD",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2005,
+    "aliases": [
+      "chhudaina timro mayale",
+      "chhudaina"
+    ],
+    "searchQuery": "Chhudaina Timro Mayale 1974 AD",
+    "itunesTrackId": "1694440274",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/94/21/4f/94214f16-66f8-6c4d-9ae8-8b4e86e715ab/39885.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-194",
+    "title": "Bhedhi Gothaima",
+    "artist": "Kandara",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2016,
+    "aliases": [
+      "bhedhi gothaima",
+      "bhedi gothaima"
+    ],
+    "searchQuery": "Bhedhi Gothaima Kandara",
+    "itunesTrackId": "1108166228",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3a/8c/0d/3a8c0db9-e5ac-ac1b-5fa4-f329309c382a/638865029227.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-195",
+    "title": "Timi Nai Hau",
+    "artist": "Sabin Rai",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2017,
+    "aliases": [
+      "timi nai hau"
+    ],
+    "searchQuery": "Timi Nai Hau Sabin Rai",
+    "itunesTrackId": "1891313909",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e2/98/8b/e2988b1a-1948-3e14-ce0d-88fc1c12bc70/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-196",
+    "title": "Nischal",
+    "artist": "Albatross",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2010,
+    "aliases": [
+      "nischal"
+    ],
+    "searchQuery": "Nischal Albatross",
+    "itunesTrackId": "1412862335",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a3/bf/ff/a3bfff28-8c2a-35c0-0183-f039f4280dff/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-197",
+    "title": "Thaha Chaina",
+    "artist": "The Edge Band",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2007,
+    "aliases": [
+      "thaha chaina",
+      "thaha chhaina"
+    ],
+    "searchQuery": "Thaha Chaina The Edge Band",
+    "itunesTrackId": "1796142056",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/3f/97/5a3f97ec-ce2d-b372-5794-69089e1656f0/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-198",
+    "title": "Malai Angali Deu",
+    "artist": "Sabin Rai",
+    "genre": "Rock & Folk",
+    "difficulty": "medium",
+    "releaseYear": 2019,
+    "aliases": [
+      "malai angali deu"
+    ],
+    "searchQuery": "Malai Angali Deu Sabin Rai",
+    "itunesTrackId": "1756470328",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/97/f2/ad/97f2ad38-e156-0e42-6cf2-4561e5cc8850/8a8bbf7a-15f5-4422-b864-8afa6d1e4c9e.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-199",
+    "title": "Sa Karnali",
+    "artist": "Nepathya",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2003,
+    "aliases": [
+      "sa karnali"
+    ],
+    "searchQuery": "Sa Karnali Nepathya",
+    "itunesTrackId": "1278423636",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5f/27/a5/5f27a5e7-df45-4fa5-4c4a-7439f7ba7150/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-200",
+    "title": "Maya Chha Ki",
+    "artist": "1974 AD",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2002,
+    "aliases": [
+      "maya chha ki",
+      "maya cha ki"
+    ],
+    "searchQuery": "Maya Chha Ki 1974 AD",
+    "itunesTrackId": "1680105337",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/5b/cd/9e/5bcd9e5b-bcc3-0e18-9e41-664124b6d308/37686.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-201",
+    "title": "Koshish",
+    "artist": "Albatross",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2005,
+    "aliases": [
+      "koshish"
+    ],
+    "searchQuery": "Koshish Albatross",
+    "itunesTrackId": "1412804670",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/37/c7/2b/37c72ba7-d9a0-b6bb-86eb-75f03d28f9cc/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-202",
+    "title": "Abhimaan",
+    "artist": "Albatross",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2010,
+    "aliases": [
+      "abhimaan",
+      "abhiman"
+    ],
+    "searchQuery": "Abhimaan Albatross",
+    "itunesTrackId": "1412862336",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a3/bf/ff/a3bfff28-8c2a-35c0-0183-f039f4280dff/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-203",
+    "title": "Mero Aanshu",
+    "artist": "The Edge Band",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2020,
+    "aliases": [
+      "mero aanshu",
+      "mero aansu"
+    ],
+    "searchQuery": "Mero Aanshu The Edge Band",
+    "itunesTrackId": "1795698872",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/af/7d/b5af7db4-a4fa-6988-681e-e6cf620518b4/artwork.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-204",
+    "title": "Freedom and Liberty",
+    "artist": "Robin And The New Revolution",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2019,
+    "aliases": [
+      "freedom and liberty"
+    ],
+    "searchQuery": "Freedom and Liberty Robin And The New Revolution",
+    "itunesTrackId": "1474419378",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/1b/bc/1c/1bbc1c74-b631-9ef9-b2c6-54251c431e91/194171560446.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-205",
+    "title": "Kanchhi Nani",
+    "artist": "Mukti And Revival",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 1999,
+    "aliases": [
+      "kanchhi nani",
+      "kanchi nani"
+    ],
+    "searchQuery": "Kanchhi Nani Mukti And Revival",
+    "itunesTrackId": "1782834096",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/10/33/db/1033db8e-8df3-e033-478d-229c507a053a/51164.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-206",
+    "title": "Namaste",
+    "artist": "Cobweb",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2009,
+    "aliases": [
+      "namaste",
+      "namaste cobweb"
+    ],
+    "searchQuery": "Namaste Cobweb",
+    "itunesTrackId": "1568246194",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c5/ca/d7/c5cad781-a40c-8510-1bfb-d91e3ca4b1cd/cover.jpg/300x300bb.jpg"
+  },
+  {
+    "id": "np-207",
+    "title": "Jau Ki Basu",
+    "artist": "Sabin Rai",
+    "genre": "Rock & Folk",
+    "difficulty": "hard",
+    "releaseYear": 2024,
+    "aliases": [
+      "jau ki basu"
+    ],
+    "searchQuery": "Jau Ki Basu Sabin Rai",
+    "itunesTrackId": "1878862968",
+    "artworkUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/b2/a9/deb2a943-6947-cd74-cfd2-71ff09a72960/5063454333334.jpg/300x300bb.jpg"
   }
 ];

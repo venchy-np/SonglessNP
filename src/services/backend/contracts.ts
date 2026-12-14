@@ -49,6 +49,7 @@ export interface LeaderboardRepository {
 export interface CatalogRepository {
   listSongs(includeInactive?: boolean): Promise<NepaliSong[]>;
   saveSong(song: NepaliSong): Promise<void>;
+  bulkSaveSongs(songs: NepaliSong[]): Promise<number>;
   deleteSong(songId: string): Promise<void>;
   seedCatalog(songs: NepaliSong[]): Promise<number>;
   getDailySchedule(dateKey: string): Promise<DailySchedule | null>;

@@ -28,9 +28,12 @@ import type {
   LeaderboardTab,
   NepaliSong,
   SongGenre,
+  UnlimitedDifficulty,
   UserProfile,
   UserStats,
 } from '../../types/songless.ts';
+import { NEPALI_CATALOG_SEED } from '../../data/nepaliCatalogSeed.ts';
+import { sanitizeSongDifficulty } from '../../utils/gameHelpers.ts';
 import type {
   AuthRepository,
   AuthUser,
@@ -47,6 +50,10 @@ import {
   OperationType,
   testFirestoreConnection,
 } from './firebaseClient.ts';
+
+const SEED_DIFFICULTY_BY_ID = new Map<string, UnlimitedDifficulty>(
+  NEPALI_CATALOG_SEED.map((s) => [s.id, s.difficulty]),
+);
 
 function sanitizeDisplayName(name: string | null | undefined): string {
   const cleaned = (name || 'Nepali Listener').trim().slice(0, 64);
@@ -353,20 +360,28 @@ const firebaseCatalogRepo: CatalogRepository = {
     const path = 'songs';
     try {
       const q = includeInactive
-        ? query(collection(db, 'songs'), limit(200))
+        ? query(collection(db, 'songs'), limit(500))
         : query(
             collection(db, 'songs'),
             where('active', '==', true),
-            limit(200),
+            limit(500),
           );
       const snap = await getDocs(q);
       return snap.docs.map((d) => {
         const data = d.data();
+        const id = String(data.id || d.id);
+        const resolvedDifficulty =
+          data.difficulty === 'easy' ||
+          data.difficulty === 'medium' ||
+          data.difficulty === 'hard'
+            ? data.difficulty
+            : (SEED_DIFFICULTY_BY_ID.get(id) ?? 'medium');
         return {
-          id: String(data.id || d.id),
+          id,
           title: String(data.title || '').trim(),
           artist: String(data.artist || '').trim(),
           genre: sanitizeGenre(data.genre),
+          difficulty: resolvedDifficulty,
           releaseYear: Number(data.releaseYear || 2020),
           aliases: Array.isArray(data.aliases)
             ? data.aliases.map((a) => String(a)).slice(0, 20)
@@ -408,6 +423,7 @@ const firebaseCatalogRepo: CatalogRepository = {
         title: song.title.trim().slice(0, 160),
         artist: song.artist.trim().slice(0, 160),
         genre: sanitizeGenre(song.genre),
+        difficulty: sanitizeSongDifficulty(song.difficulty),
         releaseYear,
         aliases,
         searchQuery: (song.searchQuery || `${song.title} ${song.artist}`)
@@ -427,6 +443,62 @@ const firebaseCatalogRepo: CatalogRepository = {
     }
   },
 
+  async bulkSaveSongs(songs) {
+    if (songs.length === 0) return 0;
+    const path = 'songs';
+    try {
+      const existingSnap = await getDocs(query(collection(db, 'songs'), limit(500)));
+      const existingById = new Map(existingSnap.docs.map((d) => [d.id, d.data()]));
+      let savedCount = 0;
+
+      for (let i = 0; i < songs.length; i += 20) {
+        const chunk = songs.slice(i, i + 20);
+        const batch = writeBatch(db);
+        for (const song of chunk) {
+          const safeId = sanitizeSongId(song.id);
+          if (!safeId) continue;
+          const existing = existingById.get(safeId);
+          const aliases = (song.aliases || [])
+            .map((a) => a.trim().slice(0, 120))
+            .filter(Boolean)
+            .slice(0, 20);
+          const releaseYear = Math.min(
+            2035,
+            Math.max(1950, Math.floor(Number(song.releaseYear) || 2020)),
+          );
+          const startOffsetSec = Math.min(
+            29,
+            Math.max(0, Number(song.startOffsetSec || 0)),
+          );
+
+          batch.set(doc(db, 'songs', safeId), {
+            id: safeId,
+            title: song.title.trim().slice(0, 160),
+            artist: song.artist.trim().slice(0, 160),
+            genre: sanitizeGenre(song.genre),
+            difficulty: sanitizeSongDifficulty(song.difficulty),
+            releaseYear,
+            aliases,
+            searchQuery: (song.searchQuery || `${song.title} ${song.artist}`)
+              .trim()
+              .slice(0, 200),
+            previewUrl: (song.previewUrl || '').trim().slice(0, 512),
+            artworkUrl: (song.artworkUrl || '').trim().slice(0, 512),
+            startOffsetSec,
+            active: song.active !== false,
+            createdAt: existing?.createdAt ?? serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+          savedCount += 1;
+        }
+        await batch.commit();
+      }
+      return savedCount;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  },
+
   async deleteSong(songId) {
     const safeId = sanitizeSongId(songId);
     const path = `songs/${safeId}`;
@@ -440,21 +512,31 @@ const firebaseCatalogRepo: CatalogRepository = {
   async seedCatalog(songs) {
     const path = 'songs';
     try {
-      const existingSnap = await getDocs(query(collection(db, 'songs'), limit(200)));
-      const existingIds = new Set(existingSnap.docs.map((d) => d.id));
-      const missing = songs.filter((s) => !existingIds.has(s.id));
-      let created = 0;
+      const existingSnap = await getDocs(query(collection(db, 'songs'), limit(500)));
+      const existingById = new Map(existingSnap.docs.map((d) => [d.id, d.data()]));
+      const toUpsert = songs.filter((s) => {
+        const existing = existingById.get(s.id);
+        if (!existing) return true;
+        return (
+          existing.difficulty !== 'easy' &&
+          existing.difficulty !== 'medium' &&
+          existing.difficulty !== 'hard'
+        );
+      });
+      let syncedCount = 0;
 
-      for (let i = 0; i < missing.length; i += 20) {
-        const chunk = missing.slice(i, i + 20);
+      for (let i = 0; i < toUpsert.length; i += 20) {
+        const chunk = toUpsert.slice(i, i + 20);
         const batch = writeBatch(db);
         for (const s of chunk) {
           const safeId = sanitizeSongId(s.id);
+          const existing = existingById.get(safeId);
           batch.set(doc(db, 'songs', safeId), {
             id: safeId,
             title: s.title.trim().slice(0, 160),
             artist: s.artist.trim().slice(0, 160),
             genre: sanitizeGenre(s.genre),
+            difficulty: sanitizeSongDifficulty(s.difficulty),
             releaseYear: Math.min(2035, Math.max(1950, Math.floor(s.releaseYear || 2020))),
             aliases: (s.aliases || []).slice(0, 20),
             searchQuery: s.searchQuery.trim().slice(0, 200),
@@ -462,14 +544,14 @@ const firebaseCatalogRepo: CatalogRepository = {
             artworkUrl: (s.artworkUrl || '').trim().slice(0, 512),
             startOffsetSec: Math.min(29, Math.max(0, Number(s.startOffsetSec || 0))),
             active: s.active !== false,
-            createdAt: serverTimestamp(),
+            createdAt: existing?.createdAt ?? serverTimestamp(),
             updatedAt: serverTimestamp(),
           });
-          created += 1;
+          syncedCount += 1;
         }
         await batch.commit();
       }
-      return created;
+      return syncedCount;
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, path);
     }

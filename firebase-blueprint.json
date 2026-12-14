@@ -256,6 +256,10 @@
             "Hip-Hop & Rap"
           ]
         },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"]
+        },
         "releaseYear": {
           "type": "integer"
         },
@@ -295,6 +299,7 @@
         "title",
         "artist",
         "genre",
+        "difficulty",
         "releaseYear",
         "aliases",
         "searchQuery",

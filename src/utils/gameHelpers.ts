@@ -6,8 +6,16 @@ import {
   type GameStatus,
   type MatchType,
   type NepaliSong,
+  type UnlimitedDifficulty,
   type UserStats,
 } from '../types/songless.ts';
+
+export function sanitizeSongDifficulty(value: unknown): UnlimitedDifficulty {
+  if (value === 'easy' || value === 'medium' || value === 'hard') {
+    return value;
+  }
+  return 'medium';
+}
 
 export function normalizeQuery(text: string): string {
   return text

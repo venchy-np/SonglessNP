@@ -420,6 +420,7 @@ export function SonglessProvider({ children }: { children: ReactNode }) {
       const itunesMeta = s.itunesTrackId ? itunesMetaMap[s.itunesTrackId] : undefined;
       map.set(s.id, {
         ...s,
+        difficulty: s.difficulty || 'medium',
         previewUrl: s.previewUrl || itunesMeta?.previewUrl || null,
         artworkUrl: s.artworkUrl || itunesMeta?.artworkUrl || null,
         active: s.active !== false,
@@ -433,6 +434,7 @@ export function SonglessProvider({ children }: { children: ReactNode }) {
       map.set(fsSong.id, {
         ...existing,
         ...fsSong,
+        difficulty: fsSong.difficulty || existing?.difficulty || 'medium',
         artworkUrl:
           fsSong.artworkUrl || existing?.artworkUrl || itunesMeta?.artworkUrl || null,
         previewUrl:
