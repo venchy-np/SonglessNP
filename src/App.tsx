@@ -14,7 +14,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <SonglessProvider>
-        <BrowserRouter>
+        <BrowserRouter basename="/SonglessNP">
           <div className="min-h-dvh bg-[#0E120F] text-[#EDF2EE] flex flex-col overflow-x-clip">
             <TopBar />
             <div className="flex-1">
