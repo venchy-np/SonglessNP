@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserStats": {
+      "title": "UserStats",
+      "description": "Owner-scoped gameplay statistics, daily high score, unlimited high score, and 1-5 guess distribution.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "gamesWon": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "maxStreak": {
+          "type": "integer"
+        },
+        "lastDailyDate": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "dailyBestScore": {
+          "type": "integer"
+        },
+        "totalDailyPoints": {
+          "type": "integer"
+        },
+        "unlimitedBestScore": {
+          "type": "integer"
+        },
+        "unlimitedBestStreak": {
+          "type": "integer"
+        },
+        "guessDistribution": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "gamesPlayed",
+        "gamesWon",
+        "currentStreak",
+        "maxStreak",
+        "lastDailyDate",
+        "dailyBestScore",
+        "totalDailyPoints",
+        "unlimitedBestScore",
+        "unlimitedBestStreak",
+        "guessDistribution",
+        "updatedAt"
+      ]
+    },
+    "DailyAttempt": {
+      "title": "DailyAttempt",
+      "description": "Persisted 5-song daily challenge session scoped to user and Kathmandu dateKey.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "songIds": {
+          "type": "array"
+        },
+        "currentRoundIndex": {
+          "type": "integer"
+        },
+        "rounds": {
+          "type": "array"
+        },
+        "totalScore": {
+          "type": "integer"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "dateKey",
+        "songIds",
+        "currentRoundIndex",
+        "rounds",
+        "totalScore",
+        "completed",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly readable leaderboard projection containing zero PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "maxStreak": {
+          "type": "integer"
+        },
+        "gamesWon": {
+          "type": "integer"
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "dailyBestScore": {
+          "type": "integer"
+        },
+        "totalDailyPoints": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "currentStreak",
+        "maxStreak",
+        "gamesWon",
+        "gamesPlayed",
+        "dailyBestScore",
+        "totalDailyPoints",
+        "updatedAt"
+      ]
+    },
+    "SongTrack": {
+      "title": "SongTrack",
+      "description": "Nepali song entry managed by the SonglessNP Admin Studio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "genre": {
+          "type": "string",
+          "enum": [
+            "Indie & Acoustic",
+            "Rock & Folk",
+            "Pop & Evergreen",
+            "Hip-Hop & Rap"
+          ]
+        },
+        "releaseYear": {
+          "type": "integer"
+        },
+        "aliases": {
+          "type": "array"
+        },
+        "searchQuery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "previewUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "artworkUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "startOffsetSec": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "artist",
+        "genre",
+        "releaseYear",
+        "aliases",
+        "searchQuery",
+        "previewUrl",
+        "artworkUrl",
+        "startOffsetSec",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailySchedule": {
+      "title": "DailySchedule",
+      "description": "Admin-curated 5-song Daily Challenge override keyed by Kathmandu date (YYYY-MM-DD).",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "songIds": {
+          "type": "array"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dateKey", "songIds", "note", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile containing account metadata."
+    },
+    "/userStats/{uid}": {
+      "schema": { "$ref": "#/entities/UserStats" },
+      "description": "Owner-only aggregate stats, daily best, and unlimited high scores."
+    },
+    "/dailyAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/DailyAttempt" },
+      "description": "5-song daily challenge progress per user and Kathmandu date key."
+    },
+    "/leaderboard/{uid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard entries writable only by their owner."
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/SongTrack" },
+      "description": "Catalog songs managed by verified admin and readable by all players when active."
+    },
+    "/dailySchedules/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailySchedule" },
+      "description": "Curated 5-song Daily Challenge schedules indexed by Kathmandu YYYY-MM-DD."
+    }
+  }
+}

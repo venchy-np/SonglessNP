@@ -1,0 +1,404 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && request.auth.token.email == 'sajandahal794@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isVerifiedOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoUrl', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 64
+        && data.email is string
+        && data.email.size() <= 160
+        && data.photoUrl is string
+        && data.photoUrl.size() <= 512
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserStats(data) {
+      return data.keys().hasAll([
+          'uid',
+          'gamesPlayed',
+          'gamesWon',
+          'currentStreak',
+          'maxStreak',
+          'lastDailyDate',
+          'dailyBestScore',
+          'totalDailyPoints',
+          'unlimitedBestScore',
+          'unlimitedBestStreak',
+          'guessDistribution',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'gamesPlayed',
+          'gamesWon',
+          'currentStreak',
+          'maxStreak',
+          'lastDailyDate',
+          'dailyBestScore',
+          'totalDailyPoints',
+          'unlimitedBestScore',
+          'unlimitedBestStreak',
+          'guessDistribution',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.gamesPlayed is int && data.gamesPlayed >= 0 && data.gamesPlayed <= 1000000
+        && data.gamesWon is int && data.gamesWon >= 0 && data.gamesWon <= data.gamesPlayed
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 100000
+        && data.maxStreak is int && data.maxStreak >= data.currentStreak && data.maxStreak <= 100000
+        && data.lastDailyDate is string && data.lastDailyDate.size() <= 16
+        && data.lastDailyDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$')
+        && data.dailyBestScore is int && data.dailyBestScore >= 0 && data.dailyBestScore <= 500
+        && data.totalDailyPoints is int && data.totalDailyPoints >= 0 && data.totalDailyPoints <= 10000000
+        && data.unlimitedBestScore is int && data.unlimitedBestScore >= 0 && data.unlimitedBestScore <= 1000000
+        && data.unlimitedBestStreak is int && data.unlimitedBestStreak >= 0 && data.unlimitedBestStreak <= 100000
+        && data.guessDistribution is list
+        && data.guessDistribution.size() == 5
+        && data.guessDistribution[0] is int && data.guessDistribution[0] >= 0
+        && data.guessDistribution[1] is int && data.guessDistribution[1] >= 0
+        && data.guessDistribution[2] is int && data.guessDistribution[2] >= 0
+        && data.guessDistribution[3] is int && data.guessDistribution[3] >= 0
+        && data.guessDistribution[4] is int && data.guessDistribution[4] >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDailyAttempt(data) {
+      return data.keys().hasAll([
+          'uid',
+          'dateKey',
+          'songIds',
+          'currentRoundIndex',
+          'rounds',
+          'totalScore',
+          'completed',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'dateKey',
+          'songIds',
+          'currentRoundIndex',
+          'rounds',
+          'totalScore',
+          'completed',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.dateKey is string
+        && data.dateKey.size() == 10
+        && data.dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.songIds is list
+        && data.songIds.size() == 5
+        && data.songIds[0] is string
+        && data.currentRoundIndex is int && data.currentRoundIndex >= 0 && data.currentRoundIndex <= 4
+        && data.rounds is list
+        && data.rounds.size() == 5
+        && data.rounds[0] is map
+        && data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 500
+        && data.completed is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'photoUrl',
+          'currentStreak',
+          'maxStreak',
+          'gamesWon',
+          'gamesPlayed',
+          'dailyBestScore',
+          'totalDailyPoints',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'photoUrl',
+          'currentStreak',
+          'maxStreak',
+          'gamesWon',
+          'gamesPlayed',
+          'dailyBestScore',
+          'totalDailyPoints',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 64
+        && data.photoUrl is string && data.photoUrl.size() <= 512
+        && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 100000
+        && data.maxStreak is int && data.maxStreak >= data.currentStreak && data.maxStreak <= 100000
+        && data.gamesWon is int && data.gamesWon >= 0 && data.gamesWon <= 1000000
+        && data.gamesPlayed is int && data.gamesPlayed >= data.gamesWon && data.gamesPlayed <= 1000000
+        && data.dailyBestScore is int && data.dailyBestScore >= 0 && data.dailyBestScore <= 500
+        && data.totalDailyPoints is int && data.totalDailyPoints >= 0 && data.totalDailyPoints <= 10000000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSongTrack(data) {
+      return data.keys().hasAll([
+          'id',
+          'title',
+          'artist',
+          'genre',
+          'releaseYear',
+          'aliases',
+          'searchQuery',
+          'previewUrl',
+          'artworkUrl',
+          'startOffsetSec',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'title',
+          'artist',
+          'genre',
+          'releaseYear',
+          'aliases',
+          'searchQuery',
+          'previewUrl',
+          'artworkUrl',
+          'startOffsetSec',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.id.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.artist is string && data.artist.size() >= 1 && data.artist.size() <= 160
+        && data.genre in ['Indie & Acoustic', 'Rock & Folk', 'Pop & Evergreen', 'Hip-Hop & Rap']
+        && data.releaseYear is int && data.releaseYear >= 1950 && data.releaseYear <= 2035
+        && data.aliases is list && data.aliases.size() <= 20
+        && (data.aliases.size() == 0 || data.aliases[0] is string)
+        && data.searchQuery is string && data.searchQuery.size() >= 1 && data.searchQuery.size() <= 200
+        && data.previewUrl is string && data.previewUrl.size() <= 512
+        && data.artworkUrl is string && data.artworkUrl.size() <= 512
+        && data.startOffsetSec is number && data.startOffsetSec >= 0 && data.startOffsetSec <= 29
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDailySchedule(data) {
+      return data.keys().hasAll([
+          'dateKey',
+          'songIds',
+          'note',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'dateKey',
+          'songIds',
+          'note',
+          'updatedBy',
+          'updatedAt'
+        ])
+        && data.dateKey is string
+        && data.dateKey.size() == 10
+        && data.dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.songIds is list
+        && data.songIds.size() == 5
+        && data.songIds[0] is string && data.songIds[0].size() >= 1 && data.songIds[0].size() <= 64
+        && data.songIds[1] is string && data.songIds[1].size() >= 1 && data.songIds[1].size() <= 64
+        && data.songIds[2] is string && data.songIds[2].size() >= 1 && data.songIds[2].size() <= 64
+        && data.songIds[3] is string && data.songIds[3].size() >= 1 && data.songIds[3].size() <= 64
+        && data.songIds[4] is string && data.songIds[4].size() >= 1 && data.songIds[4].size() <= 64
+        && data.note is string && data.note.size() <= 200
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid} {
+      allow get: if isValidId(uid) && isVerifiedOwner(uid);
+      allow create: if isValidId(uid)
+        && isVerifiedOwner(uid)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid)
+        && isVerifiedOwner(uid)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoUrl', 'updatedAt']);
+    }
+
+    match /userStats/{uid} {
+      allow get: if isValidId(uid) && isVerifiedOwner(uid);
+      allow create: if isValidId(uid)
+        && isVerifiedOwner(uid)
+        && isValidUserStats(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid)
+        && isVerifiedOwner(uid)
+        && isValidUserStats(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'gamesPlayed',
+          'gamesWon',
+          'currentStreak',
+          'maxStreak',
+          'lastDailyDate',
+          'dailyBestScore',
+          'totalDailyPoints',
+          'unlimitedBestScore',
+          'unlimitedBestStreak',
+          'guessDistribution',
+          'updatedAt'
+        ]);
+    }
+
+    match /dailyAttempts/{attemptId} {
+      allow get: if isValidId(attemptId)
+        && isVerified()
+        && attemptId.matches('^' + request.auth.uid + '_v2_\\d{4}-\\d{2}-\\d{2}$')
+        && (resource == null || existing().uid == request.auth.uid);
+      allow list: if isVerified() && existing().uid == request.auth.uid;
+      allow create: if isValidId(attemptId)
+        && isVerified()
+        && isValidDailyAttempt(incoming())
+        && attemptId == (request.auth.uid + '_v2_' + incoming().dateKey)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(attemptId)
+        && isVerified()
+        && isValidDailyAttempt(incoming())
+        && existing().uid == request.auth.uid
+        && existing().completed == false
+        && incoming().uid == existing().uid
+        && incoming().dateKey == existing().dateKey
+        && incoming().songIds == existing().songIds
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['currentRoundIndex', 'rounds', 'totalScore', 'completed', 'updatedAt']);
+    }
+
+    match /leaderboard/{uid} {
+      allow get: if isValidId(uid);
+      allow list: if true;
+      allow create: if isValidId(uid)
+        && isVerifiedOwner(uid)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid)
+        && isVerifiedOwner(uid)
+        && isValidLeaderboardEntry(incoming())
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'photoUrl',
+          'currentStreak',
+          'maxStreak',
+          'gamesWon',
+          'gamesPlayed',
+          'dailyBestScore',
+          'totalDailyPoints',
+          'updatedAt'
+        ]);
+    }
+
+    match /songs/{songId} {
+      allow get: if isValidId(songId) && (resource == null || existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isValidId(songId)
+        && isAdmin()
+        && isValidSongTrack(incoming())
+        && incoming().id == songId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(songId)
+        && isAdmin()
+        && isValidSongTrack(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'artist',
+          'genre',
+          'releaseYear',
+          'aliases',
+          'searchQuery',
+          'previewUrl',
+          'artworkUrl',
+          'startOffsetSec',
+          'active',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(songId) && isAdmin();
+    }
+
+    match /dailySchedules/{dateKey} {
+      allow get: if isValidId(dateKey) && dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$');
+      allow list: if isAdmin();
+      allow create: if isValidId(dateKey)
+        && dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && isAdmin()
+        && isValidDailySchedule(incoming())
+        && incoming().dateKey == dateKey
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(dateKey)
+        && dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && isAdmin()
+        && isValidDailySchedule(incoming())
+        && incoming().dateKey == existing().dateKey
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'songIds',
+          'note',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(dateKey) && isAdmin();
+    }
+  }
+}

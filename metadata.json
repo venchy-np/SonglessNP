@@ -1,0 +1,6 @@
+{
+  "name": "SonglessNP",
+  "description": "A minimal, dark-themed Nepali music guessing game where players identify Nepali songs from progressive audio snippets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
